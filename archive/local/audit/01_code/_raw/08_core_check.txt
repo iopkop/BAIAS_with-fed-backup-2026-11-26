@@ -1,0 +1,2 @@
+673:                verified_by_user INTEGER NOT NULL CHECK (verified_by_user = 1),
+685:                is_demo INTEGER NOT NULL CHECK (is_demo IN (0, 1)),

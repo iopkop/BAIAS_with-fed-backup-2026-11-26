@@ -1,0 +1,142 @@
+A2.5 — Изоляция компаний (SQLite/каталог) и path traversal
+
+  class CompanyInstanceManager:
+      """Управляет изолированными каталогами и SQLite-базами компаний (`DEL-01`)."""
+  
+      def __init__(self, root_dir: str | Path) -> None:
+          self.root_dir = Path(root_dir).resolve()
+          self.instances_dir = (self.root_dir / "instances").resolve()
+          self.instances_dir.mkdir(parents=True, exist_ok=True)
+  
+      def validate_company_id(self, company_id: str) -> str:
+          if not isinstance(company_id, str) or not company_id:
+              raise PathTraversalError("company_id must be a non-empty string.")
+          if (
+              ".." in company_id
+              or "/" in company_id
+              or "\\" in company_id
+              or "\x00" in company_id
+              or company_id.startswith(".")
+          ):
+              raise PathTraversalError(
+                  f"Path traversal attempt detected in company_id: {company_id!r}"
+              )
+          if not SAFE_COMPANY_ID_RE.match(company_id):
+              raise PathTraversalError(
+                  f"Invalid company_id format: {company_id!r}. "
+                  "Allowed characters: alphanumeric, '_', '-' (2..63 chars)."
+              )
+          candidate = (self.instances_dir / company_id).resolve()
+          try:
+              candidate.relative_to(self.instances_dir)
+          except ValueError as exc:
+              raise PathTraversalError(
+                  f"Resolved path escapes instances directory for {company_id!r}"
+              ) from exc
+          if candidate.parent != self.instances_dir:
+              raise PathTraversalError(
+                  f"Nested directory traversal is prohibited for {company_id!r}"
+              )
+          return company_id
+  
+      def get_instance_dir(self, company_id: str, must_exist: bool = False) -> Path:
+          clean_id = self.validate_company_id(company_id)
+          instance_dir = (self.instances_dir / clean_id).resolve()
+          if must_exist and not (instance_dir / "company.sqlite3").exists():
+              raise CompanyNotFoundError(f"Company instance '{clean_id}' does not exist.")
+          return instance_dir
+  
+      def get_db_path(self, company_id: str, must_exist: bool = True) -> Path:
+          instance_dir = self.get_instance_dir(company_id, must_exist=must_exist)
+          return instance_dir / "company.sqlite3"
+  
+      def get_workspace_dir(self, company_id: str, must_exist: bool = True) -> Path:
+          instance_dir = self.get_instance_dir(company_id, must_exist=must_exist)
+          ws_dir = (instance_dir / "workspace").resolve()
+          try:
+              ws_dir.relative_to(instance_dir)
+          except ValueError as exc:
+              raise PathTraversalError("Workspace directory escapes instance root.") from exc
+          return ws_dir
+  
+      def resolve_workspace_file(
+          self, company_id: str, relative_filename: str, must_exist: bool = True
+      ) -> Path:
+          ws_dir = self.get_workspace_dir(company_id, must_exist=must_exist)
+          if (
+              not isinstance(relative_filename, str)
+              or not relative_filename
+              or ".." in relative_filename
+              or "/" in relative_filename
+              or "\\" in relative_filename
+              or "\x00" in relative_filename
+              or relative_filename.startswith(".")
+          ):
+              raise PathTraversalError(
+                  f"Invalid or unsafe workspace filename: {relative_filename!r}"
+              )
+          if not SAFE_FILENAME_RE.match(relative_filename):
+              raise PathTraversalError(
+                  f"Filename contains disallowed characters: {relative_filename!r}"
+              )
+          target = (ws_dir / relative_filename).resolve()
+          try:
+              target.relative_to(ws_dir)
+          except ValueError as exc:
+              raise PathTraversalError(
+                  f"Workspace file escapes company workspace: {relative_filename!r}"
+              ) from exc
+          return target
+  
+      def connect_db(self, company_id: str, must_exist: bool = True) -> sqlite3.Connection:
+          db_path = self.get_db_path(company_id, must_exist=must_exist)
+          conn = sqlite3.connect(str(db_path))
+          conn.row_factory = sqlite3.Row
+          conn.execute("PRAGMA foreign_keys = ON;")
+          conn.execute("PRAGMA journal_mode = WAL;")
+          return conn
+
+== Регулярки ===
+97:SAFE_COMPANY_ID_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_-]{1,62}$")
+98:SAFE_FILENAME_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9._-]{0,120}$")
+279:        if not SAFE_COMPANY_ID_RE.match(company_id):
+
+== Права на каталоги инстансов / SQLite (chmod отсутствует?) ==
+264:        self.instances_dir.mkdir(parents=True, exist_ok=True)
+456:        instance_dir.mkdir(parents=True, exist_ok=True)
+457:        workspace_dir.mkdir(parents=True, exist_ok=True)
+
+== Тест path traversal ==
+          self.assertEqual(self.manager.get_facts("company_a")["secret_revenue"], 950_000)
+          self.assertEqual(len(self.manager.list_artifacts("company_a")), 1)
+          self.assertEqual(vault.get_masked_key("company_a"), "sk-or-...9f2a")
+          self.assertEqual(len(queue.list_tasks("company_a")), 1)
+  
+      def test_path_traversal_protection_on_company_id_and_artifacts(self) -> None:
+          malicious_ids = [
+              "../evil",
+              "../../etc/passwd",
+              "alpha/../beta",
+              "alpha/beta",
+              "alpha\\beta",
+              ".hidden_company",
+              "company\x00null",
+              "a",
+              "",
+          ]
+          for bad_id in malicious_ids:
+              with self.subTest(bad_id=bad_id):
+                  with self.assertRaises(PathTraversalError):
+                      self.manager.create_company(bad_id)
+  
+          self.manager.create_company("safe_co")
+          malicious_filenames = [
+              "../company.sqlite3",
+              "../../outside.txt",
+              "sub/nested.txt",
+              "\\windows\\path.txt",
+              ".env",
+          ]
+          for bad_file in malicious_filenames:
+              with self.subTest(bad_file=bad_file):
+                  with self.assertRaises(PathTraversalError):

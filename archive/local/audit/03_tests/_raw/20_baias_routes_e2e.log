@@ -1,0 +1,54 @@
+===== Are the /api/baias/* routes exercised through the REAL app anywhere in tests? =====
+$ grep -rn "/api/baias" tests/ | wc -l
+grep: tests/__pycache__/test_company_ceo_and_api.cpython-313-pytest-9.2.0.pyc: двоичный файл совпадает
+13
+
+$ grep -rn "create_app\|TestClient" tests/ | head
+grep: tests/__pycache__/test_company_ceo_and_api.cpython-313-pytest-9.2.0.pyc: двоичный файл совпадает
+tests/test_company_ceo_and_api.py:23:    create_baias_router,
+tests/test_company_ceo_and_api.py:379:    """Интеграционные тесты FastAPI-роутера `create_baias_router` через `TestClient`."""
+tests/test_company_ceo_and_api.py:385:        self.router = create_baias_router(
+tests/test_company_ceo_and_api.py:395:        resp = self.client.get("/api/baias/modes")
+tests/test_company_ceo_and_api.py:405:            "/api/baias/companies",
+tests/test_company_ceo_and_api.py:420:            "/api/baias/companies",
+tests/test_company_ceo_and_api.py:426:            "/api/baias/companies",
+tests/test_company_ceo_and_api.py:433:            "/api/baias/companies/startup_one/keys",
+tests/test_company_ceo_and_api.py:447:        r_get_keys_1 = self.client.get("/api/baias/companies/startup_one/keys")
+tests/test_company_ceo_and_api.py:452:        r_get_keys_2 = self.client.get("/api/baias/companies/startup_two/keys")
+
+===== live exercise of the real app (no mocks) =====
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv-test/lib/python3.13/site-packages/fastapi/routing.py", line 374, in run_endpoint_function
+    return await run_in_threadpool(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+        _run_sync_endpoint, function=dependant.call, arguments=values
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv-test/lib/python3.13/site-packages/starlette/concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv-test/lib/python3.13/site-packages/anyio/to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv-test/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "/home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv-test/lib/python3.13/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+  File "/home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv-test/lib/python3.13/site-packages/fastapi/telemetry/_api.py", line 244, in _run_sync_endpoint
+    return function(**arguments)
+  File "/home/bazil/Документы/deepseek-harness/BAIAS/audit/_work/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/company_ceo_and_api.py", line 2152, in list_companies_endpoint
+    items = instance_manager.list_companies()
+  File "/home/bazil/Документы/deepseek-harness/BAIAS/audit/_work/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/company_ceo_and_api.py", line 518, in list_companies
+    if not self.instances_root.exists():
+           ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CompanyInstanceManager' object has no attribute 'instances_root'. Did you mean: 'instances_dir'?

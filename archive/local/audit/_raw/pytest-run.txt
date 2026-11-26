@@ -1,0 +1,32 @@
+== pytest run (audit venv, offline, DEEPSEEK_API_KEY unset)
+........................................................................ [ 38%]
+.......................................................... [ 69%]
+..........................................................               [100%]
+188 passed, 14 subtests passed in 15.95s
+[exit 0]
+== pytest per-file counts
+tests/test_quality_and_privacy.py::TestITProjectPassport::test_static_security_scanner_passes_clean_authenticated_code
+tests/test_quality_and_privacy.py::TestITProjectPassport::test_unverifiable_or_incomplete_passport_raises_refused
+tests/test_quality_and_privacy.py::TestITProjectPassport::test_valid_passport_passes
+tests/test_quality_and_privacy.py::TestBankStatementParser::test_parse_1c_statement_and_reconcile_primary_docs
+tests/test_quality_and_privacy.py::TestBankStatementParser::test_parse_csv_statement_and_detect_broken_balance
+tests/test_recovery.py::test_recovery_marks_stale_runs_failed_and_keeps_unknown_budget_reserved
+tests/test_recovery.py::test_recovery_requires_sensible_age_and_operator
+tests/test_recovery.py::test_unknown_reservation_can_only_be_reconciled_after_human_billing_review
+tests/test_recovery.py::test_recover_cli_requires_explicit_confirmation
+tests/test_setup_proxy.py::test_env_writer_preserves_existing_values_and_restricts_permissions
+tests/test_setup_proxy.py::test_opencode_docker_mode_requires_model_budget_and_key_before_run
+tests/test_setup_proxy.py::test_task_proxy_keeps_real_key_upstream_and_rejects_unauthorized_or_other_model
+tests/test_setup_proxy.py::test_task_proxy_rejects_unconfigured_model_before_upstream
+tests/test_setup_proxy.py::test_task_proxy_does_not_claim_provider_usage_when_no_model_request_occurred
+tests/test_setup_proxy.py::test_omniroute_proxy_only_allows_subscription_alias_and_zero_cost
+tests/test_setup_proxy.py::test_task_proxy_works_over_unix_socket_for_networkless_executor
+tests/test_setup_proxy.py::test_docker_executor_uses_network_none_and_never_passes_provider_key_to_container
+tests/test_setup_proxy.py::test_setup_model_selector_excludes_chat_only_and_unpriced_models
+tests/test_setup_proxy.py::test_task_proxy_reserves_estimated_budget_atomically_for_concurrent_requests
+tests/test_setup_proxy.py::test_host_mode_never_passes_real_openrouter_key_to_opencode_process
+tests/test_setup_proxy.py::test_setup_does_not_save_key_if_authenticated_validation_fails
+tests/test_setup_proxy.py::test_task_proxy_retains_budget_and_blocks_more_calls_when_provider_usage_is_missing
+tests/test_task_resolve.py::test_task_resolve_requires_clean_main_workspace_and_human_reason
+
+188 tests collected in 1.04s

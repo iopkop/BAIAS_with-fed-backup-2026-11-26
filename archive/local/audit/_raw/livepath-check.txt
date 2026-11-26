@@ -1,0 +1,35 @@
+== imports of BAIAS core modules across src/ (live path check)
+-- baias_core:
+-- departments_dev_it:
+-- departments_fin_acc:
+-- quality_and_privacy:
+
+== webapp.py wiring around baias router:
+        finally:
+            _join_active_workers(app)
+
+    _recover_interrupted_gui_state()
+
+    app = FastAPI(title="AI Dev Company", version="0.5.0", docs_url=None, redoc_url=None,
+                  dependencies=[Depends(access_guard)], lifespan=lifespan)
+    app.state.worker_lock = threading.Lock()
+    app.state.workers = {}
+    from .company_ceo_and_api import create_baias_router
+    _baias_settings = Settings.from_env()
+    app.include_router(create_baias_router(_baias_settings.data_dir / "baias"))
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        response.headers.setdefault("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'")
+        return response
+
+== __pycache__/egg-info in archive:
+./tests/__pycache__
+./scripts/__pycache__
+./src/ai_dev_company.egg-info
+./src/ai_dev_company/__pycache__
+70

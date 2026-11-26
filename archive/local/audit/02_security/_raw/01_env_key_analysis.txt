@@ -1,0 +1,24 @@
+A2.1 — Анализ секретов в .env (БЕЗ вывода полных значений)
+
+== Version_2_DeepSeek_Direct_Edition/.env
+  line 6: DEEPSEEK_API_KEY | len(chars)=34 len(bytes)=53 cyrillic=19 ascii=False alpha=29 unique=21 prefix='sk'
+     shape: ASCII:3('s'..'-') | KIRILLICA:8('В'..'Е') | ASCII:1('_'..'_') | KIRILLICA:3('В'..'Ш') | ASCII:1('_'..'_') | KIRILLICA:4('К'..'Ч') | ASCII:1('_'..'_') | ASCII:8('D'..'K') | ASCII:1('_'..'_') | KIRILLICA:4('С'..'А')
+     вывод: строка содержит КИРИЛЛИЧЕСКИЕ буквы (19 из 34 символов) — реальный sk-ключ DeepSeek состоит только из ASCII base62; длиной 34 символа (53 байта UTF-8). Это ПЛЕЙСХОЛДЕР.
+  line 7: OPENROUTER_API_KEY | len(chars)=0 len(bytes)=0 cyrillic=0 ascii=True alpha=0 unique=0 prefix=''
+  line 23: ADC_MAX_REQUEST_TOKENS | len(chars)=4 len(bytes)=4 cyrillic=0 ascii=True alpha=0 unique=2 prefix='30'
+
+== Version_2_DeepSeek_Direct_Edition/.env.example
+  line 6: DEEPSEEK_API_KEY | len(chars)=34 len(bytes)=53 cyrillic=19 ascii=False alpha=29 unique=21 prefix='sk'
+     shape: ASCII:3('s'..'-') | KIRILLICA:8('В'..'Е') | ASCII:1('_'..'_') | KIRILLICA:3('В'..'Ш') | ASCII:1('_'..'_') | KIRILLICA:4('К'..'Ч') | ASCII:1('_'..'_') | ASCII:8('D'..'K') | ASCII:1('_'..'_') | KIRILLICA:4('С'..'А')
+     вывод: строка содержит КИРИЛЛИЧЕСКИЕ буквы (19 из 34 символов) — реальный sk-ключ DeepSeek состоит только из ASCII base62; длиной 34 символа (53 байта UTF-8). Это ПЛЕЙСХОЛДЕР.
+  line 7: OPENROUTER_API_KEY | len(chars)=0 len(bytes)=0 cyrillic=0 ascii=True alpha=0 unique=0 prefix=''
+  line 23: ADC_MAX_REQUEST_TOKENS | len(chars)=4 len(bytes)=4 cyrillic=0 ascii=True alpha=0 unique=2 prefix='30'
+
+== Version_1_OpenRouter_Edition/.env
+  line 6: OPENROUTER_API_KEY | len(chars)=0 len(bytes)=0 cyrillic=0 ascii=True alpha=0 unique=0 prefix=''
+  line 20: ADC_MAX_REQUEST_TOKENS | len(chars)=4 len(bytes)=4 cyrillic=0 ascii=True alpha=0 unique=2 prefix='30'
+
+== Version_1_OpenRouter_Edition/.env.example
+  line 6: OPENROUTER_API_KEY | len(chars)=0 len(bytes)=0 cyrillic=0 ascii=True alpha=0 unique=0 prefix=''
+  line 20: ADC_MAX_REQUEST_TOKENS | len(chars)=4 len(bytes)=4 cyrillic=0 ascii=True alpha=0 unique=2 prefix='30'
+

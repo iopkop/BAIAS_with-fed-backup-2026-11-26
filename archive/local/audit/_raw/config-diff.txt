@@ -1,0 +1,14 @@
+== config.py diff deepseek vs openrouter
+--- "/home/bazil/\320\224\320\276\320\272\321\203\320\274\320\265\320\275\321\202\321\213/deepseek-harness/BAIAS/audit/or-openrouter/BAIAS_v1.0_OpenRouter_Edition/src/ai_dev_company/config.py"	2026-11-05 17:44:44.000000000 +0400
++++ "/home/bazil/\320\224\320\276\320\272\321\203\320\274\320\265\320\275\321\202\321\213/deepseek-harness/BAIAS/audit/baias-deepseek/BAIAS_v1.0_DeepSeek_Edition/src/ai_dev_company/config.py"	2026-11-05 17:49:52.000000000 +0400
+@@ -46,8 +46,8 @@
+     allowed_commands: tuple[str, ...] = ("pytest", "python", "git")
+     openrouter_enabled: bool = False
+     openrouter_api_key: str = ""
+-    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+-    router_provider: str = "openrouter"
++    openrouter_base_url: str = "https://api.deepseek.com/v1"
++    router_provider: str = "deepseek"
+     free_only: bool = False
+     model_routes_json: str = "{}"
+     max_parallel_agents: int = 3

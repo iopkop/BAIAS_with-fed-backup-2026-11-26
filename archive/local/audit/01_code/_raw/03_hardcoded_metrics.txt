@@ -1,0 +1,9 @@
+1650:            statement_data.get("revenue", payload.get("revenue", 120_000.0))
+1653:            statement_data.get("cash_balance", payload.get("cash_balance", 85_000.0))
+1658:                payload.get("available_limit", payload.get("finance_limit", 60_000.0)),
+1708:                dept_in.get("planned_expenses", round(default_limit * 0.95, 2))
+1747:                    dept_in.get("tax_obligation", round(revenue * 0.06, 2))
+1754:                        dept_in.get("primary_docs_verified", 42)
+1768:                    "releases_completed": int(dept_in.get("releases_completed", 2)),
+1770:                        dept_in.get("velocity_story_points", 55)
+1785:                        dept_in.get("uptime_sla_percent", 99.95)

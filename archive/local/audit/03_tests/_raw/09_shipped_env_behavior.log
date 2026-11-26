@@ -1,0 +1,28 @@
+===== EXPERIMENT A: shipped .env placeholder is truthy but .router_enabled? =====
+$ $PY -m ai_dev_company.cli doctor   (edition .env as shipped, no env overrides, ADC_DATA_DIR=temp)
+{
+  "ready": false,
+  "checks": [
+    {
+      "check": "python_version",
+      "ok": true,
+      "detail": "3.13.5 (requires >=3.11)"
+    },
+    {
+      "check": "workspace_writable",
+      "ok": true,
+      "detail": "/tmp/tmp.qSuHOoKDWy/w"
+    },
+    {
+      "check": "openrouter_enabled",
+      "ok": true,
+      "detail": "ADC_OPENROUTER_ENABLED"
+    },
+    {
+      "check": "openrouter_key_present",
+      "ok": true,
+      "detail": "key is configured"
+    },
+    {
+      "check": "ceo_model_route",
+[exit 1]

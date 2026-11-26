@@ -1,0 +1,12 @@
+===== KEY-SHAPE EXPERIMENT: placeholder .env (as shipped) but NO env var ====
+Edition .env contains: DEEPSEEK_API_KEY=sk-ВСТАВЬТЕ_ВАШ_КЛЮЧ_DEEPSEEK_СЮДА
+
+$ env -u DEEPSEEK_API_KEY -u OPENROUTER_API_KEY $PY -c "from ai_dev_company.config import Settings; s=Settings.from_env(); print(repr(s.openrouter_api_key[:20])); print(s.router_enabled)"
+openrouter_api_key repr: 'sk-ВСТАВЬТЕ_ВАШ_КЛЮЧ_DEEPSEEK_'
+starts with placeholder guard sk-ВСТАВЬТЕ: True
+truthy: True
+
+--- which guard does the live script use?
+62:        if not api_key or api_key.startswith("sk-ВСТАВЬТЕ"):
+--- which guard does specs/test code use?
+scripts/test_deepseek_live.py:62:        if not api_key or api_key.startswith("sk-ВСТАВЬТЕ"):

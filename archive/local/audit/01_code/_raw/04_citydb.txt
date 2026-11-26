@@ -1,0 +1,14 @@
+86:class CityDatabase:
+102:            self.seed_samara_pilot(
+103:                snapshot_date=default_snapshot_date or date(2026, 10, 15)
+125:    def seed_samara_pilot(self, snapshot_date: date = date(2026, 10, 15)) -> None:
+142:                "source_url": "https://samara-analytics.ru/market/2026-q4/leninsky",
+159:                "source_url": "https://samara-analytics.ru/market/2026-q4/oktyabrsky",
+176:                "source_url": "https://samara-analytics.ru/market/2026-q4/promyshlenny",
+193:                "source_url": "https://samara-analytics.ru/market/2026-q4/samarsky",
+210:                "source_url": "https://samara-analytics.ru/market/2026-q4/sovetsky",
+340:                    f"Район «{clean_district}» ({clean_city}) отсутствует в базе CityDatabase. "
+827:        city_db: CityDatabase | None = None,
+830:        self.city_db = city_db or CityDatabase(db_path=":memory:", seed_samara=True)
+1052:                "snapshot_date из CityDatabase. Финальный выбор ниши осуществляет исключительно клиент."
+1197:                    "source_document": "CityDatabase SQLite Snapshot",

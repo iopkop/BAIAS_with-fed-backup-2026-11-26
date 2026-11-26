@@ -1,0 +1,39 @@
+# 14. New endpoints behaviour probes (isolated copy audit/_work/code_audit/V2, TestClient)
+## GET /api/baias/companies -> 500: AttributeError: 'CompanyInstanceManager' object has no attribute 'instances_root'. Did you mean: 'instances_dir'?
+263:        self.instances_dir = (self.root_dir / "instances").resolve()
+264:        self.instances_dir.mkdir(parents=True, exist_ok=True)
+284:        candidate = (self.instances_dir / company_id).resolve()
+286:            candidate.relative_to(self.instances_dir)
+291:        if candidate.parent != self.instances_dir:
+299:        instance_dir = (self.instances_dir / clean_id).resolve()
+518:        if not self.instances_root.exists():
+520:        for child in sorted(self.instances_root.iterdir()):
+
+## POST /api/baias/tools/privacy-scrub -> 500: AttributeError: 'tuple' object has no attribute 'scrubbed_text'
+25:    scrubbed_text: str
+91:    def scrub(self, text: str) -> Tuple[str, Dict[str, str]]:
+150:        return result, mapping
+152:    def scrub_with_result(self, text: str) -> ScrubResult:
+2160:        result = scrubber.scrub(raw_text)
+2163:            "scrubbed_text": result.scrubbed_text,
+2164:            "redacted_count": len(result.token_map),
+2165:            "tokens": list(result.token_map.keys()),
+
+## list_companies(): swallows exceptions, opens DB per company
+        return self.get_company(clean_id)
+
+    def list_companies(self) -> list[dict[str, Any]]:
+        results: list[dict[str, Any]] = []
+        if not self.instances_root.exists():
+            return results
+        for child in sorted(self.instances_root.iterdir()):
+            if child.is_dir() and (child / "company.sqlite3").exists():
+                try:
+                    results.append(self.get_company(child.name))
+                except Exception:
+                    continue
+        return results
+
+    def get_company(self, company_id: str) -> dict[str, Any]:
+        clean_id = self.validate_company_id(company_id)
+        db_path = self.get_db_path(clean_id, must_exist=True)

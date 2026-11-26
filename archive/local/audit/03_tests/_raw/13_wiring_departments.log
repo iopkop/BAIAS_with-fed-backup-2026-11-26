@@ -1,0 +1,21 @@
+===== Are department modules reachable at runtime? =====
+grep: departments_* imported by any src module (non-self):
+  NONE
+
+--- AST: every module that imports ai_dev_company.departments_* ---
+import sites: NONE
+
+--- webapp.py:470-480 (the only bridge into BAIAS platform)
+    app = FastAPI(title="AI Dev Company", version="0.5.0", docs_url=None, redoc_url=None,
+                  dependencies=[Depends(access_guard)], lifespan=lifespan)
+    app.state.worker_lock = threading.Lock()
+    app.state.workers = {}
+    from .company_ceo_and_api import create_baias_router
+    _baias_settings = Settings.from_env()
+    app.include_router(create_baias_router(_baias_settings.data_dir / "baias"))
+
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")

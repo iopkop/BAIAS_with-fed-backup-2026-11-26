@@ -1,0 +1,16 @@
+........................................................................ [ 38%]
+.......................................................... [ 69%]
+..........................................................               [100%]
+============================= slowest 10 durations =============================
+0.91s call     tests/test_cli_exit_codes.py::test_spec_generate_without_key_fails_closed_with_actionable_message
+0.77s call     tests/test_task_resolve.py::test_task_resolve_requires_clean_main_workspace_and_human_reason
+0.53s call     tests/test_company_ceo_and_api.py::TestClientKeyVaultAndDemoFallback::test_encryption_stores_only_ciphertext_and_verifies_hmac_del02
+0.48s call     tests/test_cli_exit_codes.py::test_develop_brief_without_key_fails_closed_without_creating_project
+0.42s call     tests/test_recovery.py::test_recover_cli_requires_explicit_confirmation
+0.41s call     tests/test_company_ceo_and_api.py::TestFastAPIRouterEndpoints::test_full_api_lifecycle_isolation_keys_tasks_cycle_and_pricing
+0.40s call     tests/test_company_loop.py::test_parallel_coding_uses_isolated_worktrees_merges_and_respects_dependencies
+0.38s call     tests/test_cli_exit_codes.py::test_module_cli_propagates_nonzero_doctor_exit_status_when_not_configured
+0.32s call     tests/test_company_ceo_and_api.py::TestClientKeyVaultAndDemoFallback::test_sanitize_log_scrubs_known_and_pattern_keys_del02
+0.29s call     tests/test_gui.py::test_upload_text_layer_pdf_extracts_real_text
+188 passed, 14 subtests passed in 17.77s
+[exit 0]

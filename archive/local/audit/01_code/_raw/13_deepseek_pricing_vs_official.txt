@@ -1,0 +1,37 @@
+# 13. DeepSeek pricing vs official price list
+## fetched: https://api-docs.deepseek.com/quick_start/pricing
+## MODEL | INPUT cache-hit off-peak/peak | INPUT cache-miss off-peak/peak | OUTPUT off-peak/peak
+deepseek-flash   | $0.003 / $0.006 | $0.15 / $0.30 | $0.60 / $1.20
+deepseek-v4-pro  | $0.022 / $0.044 | $0.66 / $1.32 | $1.98 / $3.96
+## legacy names deepseek-v4-flash / deepseek-v4-flash-vision-exp still accepted; deepseek-chat / deepseek-reasoner NOT listed
+
+## code constants (deepseek_direct.py):
+7:DEEPSEEK_DEFAULT_MODEL = "deepseek-chat"
+8:DEEPSEEK_CEO_MODEL = "deepseek-reasoner"
+11:# deepseek-chat (DeepSeek-V3): $0.27 / 1M input, $1.10 / 1M output
+12:# deepseek-reasoner (DeepSeek-R1): $0.55 / 1M input, $2.19 / 1M output
+14:    "deepseek-chat": {
+15:        "id": "deepseek-chat",
+16:        "name": "DeepSeek V3 (deepseek-chat)",
+17:        "prompt_price_per_token": 0.27 / 1_000_000,
+18:        "completion_price_per_token": 1.10 / 1_000_000,
+19:        "context_length": 65536,
+22:    "deepseek-reasoner": {
+23:        "id": "deepseek-reasoner",
+24:        "name": "DeepSeek R1 (deepseek-reasoner)",
+25:        "prompt_price_per_token": 0.55 / 1_000_000,
+26:        "completion_price_per_token": 2.19 / 1_000_000,
+27:        "context_length": 65536,
+
+## estimate formula sites:
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/router.py:263:            prompt_bytes = len((system_prompt + "\n" + user_prompt).encode("utf-8"))
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/router.py:264:            estimate = (prompt_bytes * in_price + limit * out_price) * 1.25
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/openrouter_proxy.py:240:                estimated_cost = (input_bytes * proxy.input_price + max_tokens * proxy.output_price) * 1.3
+
+## price-derivation points (catalog fallback):
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/router.py:19:from .deepseek_direct import DEEPSEEK_MODEL_IDS, DEEPSEEK_MODEL_SPECS
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/router.py:107:            for model_id, spec in DEEPSEEK_MODEL_SPECS.items():
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/router.py:173:                           "prompt_price_per_token": pricing.get("prompt"),
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/openrouter_proxy.py:23:from .deepseek_direct import DEEPSEEK_MODEL_SPECS
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/openrouter_proxy.py:128:            if self.provider == "deepseek" and self.model_id in DEEPSEEK_MODEL_SPECS:
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/openrouter_proxy.py:129:                spec = DEEPSEEK_MODEL_SPECS[self.model_id]

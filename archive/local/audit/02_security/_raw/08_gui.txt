@@ -1,0 +1,74 @@
+A2.8 — GUI: loopback, Basic-auth, CSP, заголовки; и утечки в /api/settings
+
+== bind по умолчанию и отказ при не-loopback без пароля ==
+def _is_loopback_host(host: str) -> bool:
+    return host.lower() in {"localhost", "127.0.0.1", "::1"}
+
+
+def create_app(*, host: str | None = None) -> FastAPI:
+    configured_host = host or os.getenv("ADC_GUI_HOST", "127.0.0.1")
+    if not _is_loopback_host(configured_host) and not os.getenv("ADC_GUI_PASSWORD"):
+        raise RuntimeError("Для сетевого доступа задайте ADC_GUI_PASSWORD; GUI не будет запускаться без пароля.")
+
+
+== security_headers middleware ==
+    @app.middleware("http")
+    async def security_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        response.headers.setdefault("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'")
+        return response
+
+
+== /api/settings: маскируется ли ключ ==
+    @app.get("/api/settings")
+    def get_settings():
+        settings, db, *_ = _runtime()
+        check = _connection_status(db)
+        routes = {}
+        try:
+            parsed = json.loads(settings.model_routes_json or "{}")
+            routes = {str(k): v for k, v in parsed.items()} if isinstance(parsed, dict) else {}
+        except json.JSONDecodeError:
+            routes = {}
+        selected = settings.opencode_model.removeprefix("openrouter/") if settings.opencode_model else ""
+        return {"openrouter_configured": bool(settings.openrouter_api_key and settings.openrouter_enabled),
+                "api_key_masked": "Сохранён (значение скрыто)" if settings.openrouter_api_key else "Не настроен",
+                "openrouter_enabled": settings.openrouter_enabled, "openrouter_base_url": settings.openrouter_base_url,
+                "router_provider": settings.router_provider, "free_only": settings.free_only,
+
+== _safe_error (редакция в UI-состоянии) ==
+def _safe_error(message: Any, limit: int = 1200) -> str:
+    """Redact common secret formats before storing an error in persistent UI state."""
+    text = str(message or "Unexpected error")
+    text = re.sub(r"(?i)((?:openrouter|deepseek)_api_key\s*[=:]\s*)[^\s,;]+", r"\1[REDACTED]", text)
+    text = re.sub(r"(?i)(bearer\s+)[A-Za-z0-9._-]+", r"\1[REDACTED]", text)
+    text = re.sub(r"sk-or-v1-[A-Za-z0-9]+", "[REDACTED_API_KEY]", text)
+    return text[:limit]
+
+
+== CORS ==
+нет CORSMiddleware (OK для loopback, но нет и защиты для сетевого режима)
+
+== CSP в index.html: инлайн-скрипты? ==
+0
+9:  <script src="/static/app.js" defer></script>
+
+== Запуск uvicorn: host/port ==
+1191:def main(host: str | None = None, port: int | None = None) -> int:
+1192-    try:
+1193-        import uvicorn
+1194-    except ImportError:
+1195-        print("Для GUI установите зависимости: pip install -e '.[gui]'", file=__import__("sys").stderr)
+1196-        return 2
+1197-    from .config import Settings
+1198-    Settings.from_env()  # load .env without printing or exposing secrets
+1199-    selected_host = host or os.getenv("ADC_GUI_HOST", "127.0.0.1")
+--
+1207:        uvicorn.run(app, host=selected_host, port=selected_port, log_level="info", access_log=False)
+1208-        return 0
+1209-    except Exception as exc:
+1210-        print("Не удалось запустить ADC GUI: " + _safe_error(exc), file=__import__("sys").stderr)
+1211-        return 1

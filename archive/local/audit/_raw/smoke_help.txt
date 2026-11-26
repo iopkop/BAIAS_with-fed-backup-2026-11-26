@@ -1,0 +1,11 @@
+== smoke_cli.py --help
+SMOKE RESULT=PASS
+PROJECT_ID=b2b-finder; TASKS=7; LEADS=2; QUALIFIED=2; APPROVED_DRAFTS=1
+Assertions: idempotent planning, CSV provenance and dedup, ICP score explanations, human status changes, draft approval, export, SQLite backup/restore.
+External API calls: none. OpenCode invoked: no. Message sender invoked: no.
+[exit 0]
+
+== smoke_gui.py --help
+PASS: live local GUI started and served /, /static/app.js, /api/health, /api/dashboard
+PASS: unconfigured OpenRouter/OpenCode are reported truthfully; no external API was called
+[exit 0]

@@ -1,0 +1,78 @@
+A2.4 — API /api/baias/*: аутентификация, авторизация, CORS, Origin, rate limit
+
+== Все 12 маршрутов ==
+2142:    @router.get("/modes")
+2150:    @router.get("/companies")
+2155:    @router.post("/tools/privacy-scrub")
+2168:    @router.post("/companies", status_code=201)
+2188:    @router.get("/companies/{company_id}")
+2202:    @router.post("/companies/{company_id}/mode")
+2223:    @router.post("/companies/{company_id}/keys", status_code=201)
+2244:    @router.get("/companies/{company_id}/keys")
+2263:    @router.post("/companies/{company_id}/tasks", status_code=201)
+2282:    @router.get("/companies/{company_id}/tasks")
+2300:    @router.post("/companies/{company_id}/assistant-cycle")
+2319:    @router.post("/pricing/quote")
+
+== Есть ли Depends/Security в маршрутах или роутере ==
+НЕТ ни одного Depends/Security внутри company_ceo_and_api.py
+
+== Как роутер подключается к приложению ==
+476:    app.include_router(create_baias_router(_baias_settings.data_dir / "baias"))
+
+== Глобальная защита приложения (access_guard) ==
+def _is_loopback_host(host: str) -> bool:
+    return host.lower() in {"localhost", "127.0.0.1", "::1"}
+
+
+def create_app(*, host: str | None = None) -> FastAPI:
+    configured_host = host or os.getenv("ADC_GUI_HOST", "127.0.0.1")
+    if not _is_loopback_host(configured_host) and not os.getenv("ADC_GUI_PASSWORD"):
+        raise RuntimeError("Для сетевого доступа задайте ADC_GUI_PASSWORD; GUI не будет запускаться без пароля.")
+
+    security = HTTPBasic(auto_error=False)
+
+    def access_guard(request: Request, credentials: HTTPBasicCredentials | None = Depends(security)):
+        password = os.getenv("ADC_GUI_PASSWORD", "")
+        if password:
+            username_ok = credentials is not None and hmac.compare_digest(credentials.username, os.getenv("ADC_GUI_USERNAME", "adc"))
+            password_ok = credentials is not None and hmac.compare_digest(credentials.password, password)
+            if not (username_ok and password_ok):
+                from fastapi import HTTPException
+                raise HTTPException(status_code=401, detail="Требуется авторизация ADC GUI",
+                                    headers={"WWW-Authenticate": "Basic realm=\"ADC GUI\""})
+        if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+            origin = request.headers.get("origin")
+            if origin:
+                expected = f"{request.url.scheme}://{request.url.netloc}"
+                if not hmac.compare_digest(origin.rstrip("/"), expected.rstrip("/")):
+                    raise HTTPException(status_code=403, detail="Cross-origin запрос отклонён")
+
+    app = FastAPI(title="AI Dev Company", version="0.5.0", docs_url=None, redoc_url=None,
+                  dependencies=[Depends(access_guard)], lifespan=lifespan)
+    app.state.worker_lock = threading.Lock()
+    app.state.workers = {}
+    from .company_ceo_and_api import create_baias_router
+    _baias_settings = Settings.from_env()
+    app.include_router(create_baias_router(_baias_settings.data_dir / "baias"))
+
+== Аутентификация включена только при заданном ADC_GUI_PASSWORD ==
+ADC_GUI_PASSWORD отсутствует в .env/.env.example/docker-compose -> по умолчанию (loopback) auth ВЫКЛЮЧЕН
+
+== CORS / rate limit / tenant-скоуп ==
+CORS middleware и rate limiting НЕ найдены
+
+== Обработчик ошибок: утечка текста исключения в HTTP-ответ ==
+    def _handle_domain_error(exc: Exception) -> HTTPException:
+        if isinstance(exc, PathTraversalError):
+            return HTTPException(status_code=400, detail=str(exc))
+        if isinstance(exc, CompanyNotFoundError):
+            return HTTPException(status_code=404, detail=str(exc))
+        if isinstance(exc, KeyError):
+            return HTTPException(status_code=404, detail=str(exc))
+        if isinstance(exc, PermissionError):
+            return HTTPException(status_code=403, detail=str(exc))
+        if isinstance(exc, ValueError):
+            return HTTPException(status_code=422, detail=str(exc))
+        return HTTPException(status_code=500, detail=str(exc))
+

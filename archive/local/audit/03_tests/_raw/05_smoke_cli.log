@@ -1,0 +1,7 @@
+===== smoke_cli.py (cwd = edition root) =====
+$ env -u DEEPSEEK_API_KEY -u OPENROUTER_API_KEY $PY scripts/smoke_cli.py
+SMOKE RESULT=PASS
+PROJECT_ID=b2b-finder; TASKS=7; LEADS=2; QUALIFIED=2; APPROVED_DRAFTS=1
+Assertions: idempotent planning, CSV provenance and dedup, ICP score explanations, human status changes, draft approval, export, SQLite backup/restore.
+External API calls: none. OpenCode invoked: no. Message sender invoked: no.
+[smoke_cli exit=0] [elapsed_ms=4976]

@@ -1,0 +1,4 @@
+===== exception types behind the two 500s =====
+GET /api/baias/companies -> AttributeError: 'CompanyInstanceManager' object has no attribute 'instances_root'
+POST /api/baias/tools/privacy-scrub -> AttributeError: 'tuple' object has no attribute 'scrubbed_text'
+PIIScrubber().scrub(...) returns: tuple

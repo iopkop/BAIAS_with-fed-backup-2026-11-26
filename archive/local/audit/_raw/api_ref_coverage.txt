@@ -1,0 +1,24 @@
+
+== baias_core: public callables=52 referenced_by_tests=37 (71%)
+   unreferenced: GuidingQuestionsRegistry.list_departments, GuidingQuestionsRegistry.get_questions, DepartmentAcceptanceAct.validate, DepartmentAcceptanceAct.to_dict, BaiasDatabase.connection, BaiasDatabase.ensure_company, BaiasDatabase.set_active_departments, BaiasDatabase.save_request_card, BaiasDatabase.upsert_fact, BaiasDatabase.get_artifact, BaiasDatabase.save_decision, BaiasDatabase.get_decision, DepartmentGateway.submit_participant_report, DepartmentGateway.get_joint_task, SubscriptionCalculator.get_discount_percent
+
+== quality_and_privacy: public callables=22 referenced_by_tests=15 (68%)
+   unreferenced: PIIScrubber.scrub_with_result, QualityController.check_third_party_ready, QualityController.check_metrics_grounding, QualityController.pass_internal_qc, QualityController.accept_by_client, QualityController.get_task_state, BankStatementParser.verify_balance
+
+== departments_dev_it: public callables=17 referenced_by_tests=12 (71%)
+   unreferenced: SevenBlockAcceptanceReport.to_dict, DistrictMetrics.get_competitors_for_niche, CityDatabase.seed_samara_pilot, DeputyDirectorTracker.list_steps, ITDepartment.inspect_security_layer2
+
+== departments_fin_acc: public callables=13 referenced_by_tests=10 (77%)
+   unreferenced: MetricValue.to_dict, CashGapDetector.build_calendar_and_detect_gaps, DraftConsentGate.save_draft
+
+== company_ceo_and_api: public callables=37 referenced_by_tests=18 (49%)
+   unreferenced: ExecutionContext.to_dict, DisputeOption.to_dict, DisputeCard.to_dict, DepartmentMonthlyReport.to_dict, MonthlyExecutiveSummary.to_dict, CompanyInstanceManager.validate_company_id, CompanyInstanceManager.get_instance_dir, CompanyInstanceManager.get_workspace_dir, CompanyInstanceManager.resolve_workspace_file, CompanyInstanceManager.connect_db, CompanyInstanceManager.get_company, ClientKeyVault.mask_raw_key, CompanyTaskQueue.get_task, CompanyTaskQueue.update_task_status, CompanyCEO.check_cross_department_consistency, normalize_mode, normalize_departments, calculate_subscription_quote, create_baias_router
+
+== webapp: public callables=2 referenced_by_tests=1 (50%)
+   unreferenced: create_app
+
+== orchestrator: public callables=5 referenced_by_tests=3 (60%)
+   unreferenced: TaskOrchestrator.roster, TaskOrchestrator.parallel_review
+
+== cli: public callables=1 referenced_by_tests=1 (100%)
+   unreferenced: 

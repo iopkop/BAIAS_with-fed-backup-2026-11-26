@@ -1,0 +1,22 @@
+## code claims vs docs. Grep in departments_dev_it.py / departments_fin_acc.py / quality_and_privacy.py
+ICE                                      dev_it=0 fin_acc=0 qp=0
+RICE                                     dev_it=0 fin_acc=0 qp=0
+ОКВЭД                               dev_it=0 fin_acc=0 qp=0
+ОКВЭД2\|okved\|OKVED                dev_it=0 fin_acc=0 qp=0
+ГОСТ                                 dev_it=0 fin_acc=0 qp=0
+IEEE                                     dev_it=0 fin_acc=0 qp=0
+830                                      dev_it=0 fin_acc=0 qp=0
+ФНС 2026\|календарь ФНС   dev_it=0 fin_acc=0 qp=0
+СНИЛС\|SNILS                        dev_it=0 fin_acc=0 qp=0
+паспорт                           dev_it=4 fin_acc=0 qp=2
+карта\|card                         dev_it=0 fin_acc=0 qp=0
+unit-экономика\|unit_economics\|юнит dev_it=0 fin_acc=0 qp=0
+точка безубыточности\|break_even\|breakeven dev_it=0 fin_acc=0 qp=0
+БДДС\|bdds\|payment_calendar         dev_it=0 fin_acc=2 qp=0
+сценарнный\|сценарн     dev_it=0 fin_acc=0 qp=0
+Roadmap\|роадмап\|roadmap         dev_it=18 fin_acc=0 qp=0
+паспорт проекта\|ProjectPassport dev_it=6 fin_acc=0 qp=4
+страхов                           dev_it=0 fin_acc=2 qp=0
+НДС\|vat                              dev_it=0 fin_acc=2 qp=2
+УСН 15\|USN_NET_15                    dev_it=0 fin_acc=3 qp=0
+автоподпис\|auto_sign\|подпис dev_it=0 fin_acc=3 qp=1

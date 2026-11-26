@@ -1,0 +1,3 @@
+[console_scripts]
+adc = ai_dev_company.cli:main
+adc-gui = ai_dev_company.webapp:main

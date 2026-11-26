@@ -1,0 +1,2 @@
+== byte-level diff of files present in both (excluding .env)
+DIFF ./src/ai_dev_company/config.py

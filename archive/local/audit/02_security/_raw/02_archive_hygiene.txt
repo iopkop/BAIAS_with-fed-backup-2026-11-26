@@ -1,0 +1,39 @@
+A2.2 — Гигиена архива (gitignore/dockerignore/права/данные)
+Дата: 2026-11-06T01:02:39+04:00
+
+== Поиск .gitignore / .dockerignore / .git ==
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/ObsidianVault-BAIAS/.gitignore
+
+== Права и размеры .env ==
+-rw-r--r-- bazil:bazil 1449 source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_1_OpenRouter_Edition/.env
+-rw-r--r-- bazil:bazil 1449 source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_1_OpenRouter_Edition/.env.example
+-rw-r--r-- bazil:bazil 1787 source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/.env
+-rw-r--r-- bazil:bazil 1787 source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/.env.example
+
+== Поиск runtime-данных (БД, логи, дампы, архивы, ключи) ==
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/ObsidianVault-BAIAS/_meta/sync.log
+
+== Каталоги данных (.adc-data / workspace / instances / __pycache__) ==
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_1_OpenRouter_Edition/src/ai_dev_company.egg-info
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/ObsidianVault-BAIAS/Projects/BAIAS/ADC отдел/ADC-before-omniroute/Files/src/ai_dev_company.egg-info
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/ObsidianVault-BAIAS/Projects/BAIAS/ADC отдел/ADC-current/Files/src/ai_dev_company.egg-info
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company.egg-info
+
+== .env.example vs .env: совпадают ли ==
+Version_1_OpenRouter_Edition: .env ИДЕНТИЧЕН .env.example (байт в байт)
+Version_2_DeepSeek_Direct_Edition: .env ИДЕНТИЧЕН .env.example (байт в байт)
+
+== Dockerfile / docker-compose: наличие и digest-пины ==
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/Dockerfile:1:FROM python:3.12-slim
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_1_OpenRouter_Edition/Dockerfile:1:FROM python:3.12-slim
+-- Dockerfile.executor существует? --
+ls: невозможно получить доступ к 'source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/Dockerfile.executor': Нет такого файла или каталога
+-- ссылки на Dockerfile.executor в коде/доках --
+Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/cli.py:83:    dockerfile = context / "Dockerfile.executor"
+Version_2_DeepSeek_Direct_Edition/docs/ARCHITECTURE.md:38:`Dockerfile.executor` закрепляет OpenCode 1.x на `opencode-ai@1.19.4` (публичный npm latest и changelog v1.19.4 от 22 октября 2026 года). Версия выбрана намеренно, чтобы работать с документированным v1 `opencode run`; OpenCode 2 использует отдельный major release и не считается автоматически взаимозаменяемым. В среде этой проверки нет Docker daemon и бинарника OpenCode, поэтому runtime-совместимость кода адаптера с установленным бинарником остаётся непроверенной.
+Version_2_DeepSeek_Direct_Edition/docs/SECURITY.md:27:7. **Пакет OpenCode закреплён, но весь build не воспроизводим побайтно.** `Dockerfile.executor` фиксирует `opencode-ai@1.19.4` на 26 октября 2026 года, но `node:22-bookworm-slim` и apt-пакеты не закреплены digest/полными версиями. Для production фиксируйте digest базового образа и обновляйте зависимости через review, rebuild и integration tests.
+Version_2_DeepSeek_Direct_Edition/docs/INSTALL_LINUX_RU.md:44:4. Подтвердите сборку Docker executor image. Сборка использует `Dockerfile.executor`.
+
+== Упаковка (SOURCES.txt): входит ли Dockerfile.executor в дистрибутив ==
+0
+0 совпадений

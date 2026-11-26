@@ -1,0 +1,16 @@
+7:DEEPSEEK_DEFAULT_MODEL = "deepseek-chat"
+8:DEEPSEEK_CEO_MODEL = "deepseek-reasoner"
+11:# deepseek-chat (DeepSeek-V3): $0.27 / 1M input, $1.10 / 1M output
+12:# deepseek-reasoner (DeepSeek-R1): $0.55 / 1M input, $2.19 / 1M output
+14:    "deepseek-chat": {
+15:        "id": "deepseek-chat",
+16:        "name": "DeepSeek V3 (deepseek-chat)",
+17:        "prompt_price_per_token": 0.27 / 1_000_000,
+18:        "completion_price_per_token": 1.10 / 1_000_000,
+19:        "context_length": 65536,
+22:    "deepseek-reasoner": {
+23:        "id": "deepseek-reasoner",
+24:        "name": "DeepSeek R1 (deepseek-reasoner)",
+25:        "prompt_price_per_token": 0.55 / 1_000_000,
+26:        "completion_price_per_token": 2.19 / 1_000_000,
+27:        "context_length": 65536,

@@ -1,0 +1,59 @@
+===== What does test_company_ceo_and_api.py actually assert? =====
+--- assertions mentioning free-text/строковые claims vs real computation:
+51:        self.assertTrue(db_a.is_file())
+52:        self.assertTrue(ws_a.is_dir())
+53:        self.assertTrue(db_b.is_file())
+54:        self.assertTrue(ws_b.is_dir())
+55:        self.assertNotEqual(info_a["db_path"], info_b["db_path"])
+56:        self.assertNotEqual(info_a["workspace_dir"], info_b["workspace_dir"])
+82:        self.assertEqual(self.manager.get_facts("company_b"), {})
+83:        self.assertEqual(self.manager.list_artifacts("company_b"), [])
+84:        self.assertIsNone(vault.get_masked_key("company_b"))
+85:        self.assertEqual(vault.list_masked_keys("company_b"), [])
+86:        self.assertEqual(queue.list_tasks("company_b"), [])
+88:        self.assertEqual(self.manager.get_facts("company_a")["secret_revenue"], 950_000)
+89:        self.assertEqual(len(self.manager.list_artifacts("company_a")), 1)
+90:        self.assertEqual(vault.get_masked_key("company_a"), "sk-or-...9f2a")
+91:        self.assertEqual(len(queue.list_tasks("company_a")), 1)
+107:                with self.assertRaises(PathTraversalError):
+120:                with self.assertRaises(PathTraversalError):
+142:        self.assertEqual(switched["current_mode"], "D")
+143:        self.assertEqual(len(switched["mode_history"]), 1)
+144:        self.assertEqual(switched["mode_history"][0]["old_mode"], "A")
+145:        self.assertEqual(switched["mode_history"][0]["new_mode"], "D")
+147:        self.assertEqual(self.manager.get_facts("switch_co")["runway_months"], 14)
+148:        self.assertEqual(len(self.manager.list_artifacts("switch_co")), 1)
+149:        self.assertEqual(vault.get_masked_key("switch_co"), "sk-pro...4455")
+151:        self.assertEqual(len(tasks_after), 1)
+152:        self.assertEqual(tasks_after[0]["task_id"], task["task_id"])
+174:        self.assertEqual(res["masked_key"], "sk-or-...9f2a")
+175:        self.assertEqual(self.vault.get_masked_key("vault_co"), "sk-or-...9f2a")
+179:        self.assertNotIn(raw_secret.encode("utf-8"), raw_db_bytes)
+185:            self.assertIsNotNone(row)
+186:            self.assertNotIn(raw_secret, row[0])
+189:        self.assertEqual(decrypted, raw_secret)
+199:        with self.assertRaises(CryptoIntegrityError):
+213:        self.assertNotIn(raw_key, clean_log)
+214:        self.assertNotIn(other_pattern_key, clean_log)
+215:        self.assertIn("sk-or-...9f2a", clean_log)
+216:        self.assertIn("sk-pro...7788", clean_log)
+222:        self.assertEqual(ctx_demo.mode, "DEMO")
+223:        self.assertTrue(ctx_demo.is_demo)
+224:        self.assertEqual(ctx_demo.quota_limit, 2)
+225:        self.assertEqual(ctx_demo.quota_used, 1)
+226:        self.assertEqual(ctx_demo.quota_remaining, 1)
+231:        self.assertEqual(ctx_demo_2.quota_used, 2)
+232:        self.assertEqual(ctx_demo_2.quota_remaining, 0)
+234:        with self.assertRaises(PermissionError):
+
+--- does the test ever import departments_*?
+78:            target_departments=["finance", "accounting"],
+138:            target_departments=["it", "development"],
+263:            connected_departments=["finance", "accounting", "development", "it"],
+275:            target_departments=["finance"],
+280:        self.assertEqual(t_single["participant_departments"], [])
+291:            target_departments=["development", "it", "finance"],
+296:        self.assertEqual(t_joint["participant_departments"], ["it", "finance"])
+320:                "departments": {
+401:        self.assertEqual(set(data["departments_catalog"]), set(BAIAS_MODES["D"]["default_departments"]))
+462:                "target_departments": ["development", "finance", "accounting"],

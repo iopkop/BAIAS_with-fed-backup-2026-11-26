@@ -1,0 +1,4 @@
+== BAIAS_v1.0_OpenRouter_Edition.zip
+unzip -t: OK
+638b0ff06b1b412242eb187794d524cd26735a279cd2951da590ee4c5dfe390e  BAIAS_v1.0_OpenRouter_Edition.zip
+-rw-rw-r-- 1 bazil bazil 355562 ноя  5 21:59 BAIAS_v1.0_OpenRouter_Edition.zip

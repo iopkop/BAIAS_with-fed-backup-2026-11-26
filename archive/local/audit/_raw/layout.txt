@@ -1,0 +1,71 @@
+== python + modules
+Python 3.13.5
+
+-- src modules:
+agents.py
+ai_planner.py
+approvals.py
+backup.py
+baias_core.py
+budget.py
+cli.py
+company_ceo_and_api.py
+config.py
+db.py
+deepseek_direct.py
+departments_dev_it.py
+departments_fin_acc.py
+git_workspace.py
+__init__.py
+leads.py
+omniroute_free.py
+opencode.py
+openrouter_proxy.py
+orchestrator.py
+planner.py
+__pycache__
+quality_and_privacy.py
+recovery.py
+router.py
+security.py
+service.py
+specs.py
+web
+webapp.py
+
+-- tests:
+test_ai_planner.py
+test_b2b.py
+test_backup_agents.py
+test_baias_core.py
+test_budget_router.py
+test_cli_exit_codes.py
+test_company_ceo_and_api.py
+test_company_loop.py
+test_core.py
+test_deepseek_provider.py
+test_departments_dev_it.py
+test_departments_fin_acc.py
+test_git_workspace_safety.py
+test_gui.py
+test_orchestrator.py
+test_quality_and_privacy.py
+test_recovery.py
+test_setup_proxy.py
+test_task_resolve.py
+
+-- scripts:
+opencode_proxy_bridge.py
+__pycache__
+smoke_cli.py
+smoke_gui.py
+test_deepseek_live.py
+
+-- docs:
+ARCHITECTURE.md
+BACKUP_RESTORE_RU.md
+GUI_AUDIT_RU.md
+GUI_RU.md
+INSTALL_LINUX_RU.md
+SECURITY.md
+STATUS_REPORT_RU.md

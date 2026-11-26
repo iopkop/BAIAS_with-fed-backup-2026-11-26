@@ -1,0 +1,8 @@
+........................................................................ [ 38%]
+.......................................................... [ 69%]
+..........................................................               [100%]
+188 passed, 14 subtests passed in 16.19s
+SMOKE RESULT=PASS
+PROJECT_ID=b2b-finder; TASKS=7; LEADS=2; QUALIFIED=2; APPROVED_DRAFTS=1
+Assertions: idempotent planning, CSV provenance and dedup, ICP score explanations, human status changes, draft approval, export, SQLite backup/restore.
+External API calls: none. OpenCode invoked: no. Message sender invoked: no.

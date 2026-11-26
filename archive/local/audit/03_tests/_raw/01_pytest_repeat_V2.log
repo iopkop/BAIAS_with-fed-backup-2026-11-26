@@ -1,0 +1,99 @@
+===== RUN 1: env -u DEEPSEEK_API_KEY -u OPENROUTER_API_KEY $PY -m pytest -q -p no:cacheprovider =====
+            def __init__(self, value): self.value = json.dumps(value).encode("utf-8")
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self, n=-1): return self.value[:n]
+    
+        catalog = {"data": [
+            {"id": "vendor/coder", "name": "Coder", "pricing": {"prompt": "0.000001", "completion": "0.000002"},
+             "supported_parameters": ["tools"]},
+            {"id": "vendor/planner", "name": "Planner", "pricing": {"prompt": "0.000001", "completion": "0.000002"},
+             "supported_parameters": ["temperature"]},
+        ]}
+        def fake_urlopen(req, timeout=60):
+            if req.full_url.endswith("/key"):
+                return JSONResponse({"data": {"label": "test"}})
+            return JSONResponse(catalog)
+        monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+        routes = {"default": ["vendor/planner"], "ceo": ["vendor/planner"],
+                  "developer": ["vendor/coder"], "reviewer": ["vendor/planner"]}
+        response = client.put("/api/settings", json={"api_key": "test-openrouter-secret",
+            "model_id": "vendor/coder", "model_routes_json": json.dumps(routes)})
+>       assert response.status_code == 200, response.text
+E       AssertionError: {"detail":"Проверка ключа не прошла: DeepSeek /models response did not expose deepseek-chat or deepseek-reasoner"}
+E       assert 422 == 200
+E        +  where 422 = <Response [422 Unprocessable Content]>.status_code
+
+/home/bazil/Документы/deepseek-harness/BAIAS/audit/_work/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/tests/test_gui.py:229: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_gui.py::test_settings_expose_existing_role_routes_without_flattening_them
+FAILED tests/test_gui.py::test_settings_save_role_routes_separately_from_opencode_model
+2 failed, 186 passed, 14 subtests passed in 19.46s
+[exit 1] [elapsed_ms=20941]
+
+===== RUN 2: env -u DEEPSEEK_API_KEY -u OPENROUTER_API_KEY $PY -m pytest -q -p no:cacheprovider =====
+            def __init__(self, value): self.value = json.dumps(value).encode("utf-8")
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self, n=-1): return self.value[:n]
+    
+        catalog = {"data": [
+            {"id": "vendor/coder", "name": "Coder", "pricing": {"prompt": "0.000001", "completion": "0.000002"},
+             "supported_parameters": ["tools"]},
+            {"id": "vendor/planner", "name": "Planner", "pricing": {"prompt": "0.000001", "completion": "0.000002"},
+             "supported_parameters": ["temperature"]},
+        ]}
+        def fake_urlopen(req, timeout=60):
+            if req.full_url.endswith("/key"):
+                return JSONResponse({"data": {"label": "test"}})
+            return JSONResponse(catalog)
+        monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+        routes = {"default": ["vendor/planner"], "ceo": ["vendor/planner"],
+                  "developer": ["vendor/coder"], "reviewer": ["vendor/planner"]}
+        response = client.put("/api/settings", json={"api_key": "test-openrouter-secret",
+            "model_id": "vendor/coder", "model_routes_json": json.dumps(routes)})
+>       assert response.status_code == 200, response.text
+E       AssertionError: {"detail":"Проверка ключа не прошла: DeepSeek /models response did not expose deepseek-chat or deepseek-reasoner"}
+E       assert 422 == 200
+E        +  where 422 = <Response [422 Unprocessable Content]>.status_code
+
+/home/bazil/Документы/deepseek-harness/BAIAS/audit/_work/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/tests/test_gui.py:229: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_gui.py::test_settings_expose_existing_role_routes_without_flattening_them
+FAILED tests/test_gui.py::test_settings_save_role_routes_separately_from_opencode_model
+2 failed, 186 passed, 14 subtests passed in 21.63s
+[exit 1] [elapsed_ms=23782]
+
+===== RUN 3: env -u DEEPSEEK_API_KEY -u OPENROUTER_API_KEY $PY -m pytest -q -p no:cacheprovider =====
+            def __init__(self, value): self.value = json.dumps(value).encode("utf-8")
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self, n=-1): return self.value[:n]
+    
+        catalog = {"data": [
+            {"id": "vendor/coder", "name": "Coder", "pricing": {"prompt": "0.000001", "completion": "0.000002"},
+             "supported_parameters": ["tools"]},
+            {"id": "vendor/planner", "name": "Planner", "pricing": {"prompt": "0.000001", "completion": "0.000002"},
+             "supported_parameters": ["temperature"]},
+        ]}
+        def fake_urlopen(req, timeout=60):
+            if req.full_url.endswith("/key"):
+                return JSONResponse({"data": {"label": "test"}})
+            return JSONResponse(catalog)
+        monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+        routes = {"default": ["vendor/planner"], "ceo": ["vendor/planner"],
+                  "developer": ["vendor/coder"], "reviewer": ["vendor/planner"]}
+        response = client.put("/api/settings", json={"api_key": "test-openrouter-secret",
+            "model_id": "vendor/coder", "model_routes_json": json.dumps(routes)})
+>       assert response.status_code == 200, response.text
+E       AssertionError: {"detail":"Проверка ключа не прошла: DeepSeek /models response did not expose deepseek-chat or deepseek-reasoner"}
+E       assert 422 == 200
+E        +  where 422 = <Response [422 Unprocessable Content]>.status_code
+
+/home/bazil/Документы/deepseek-harness/BAIAS/audit/_work/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/tests/test_gui.py:229: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_gui.py::test_settings_expose_existing_role_routes_without_flattening_them
+FAILED tests/test_gui.py::test_settings_save_role_routes_separately_from_opencode_model
+2 failed, 186 passed, 14 subtests passed in 17.44s
+[exit 1] [elapsed_ms=19034]
+

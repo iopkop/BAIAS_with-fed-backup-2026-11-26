@@ -1,0 +1,60 @@
+cli.py:147:    except Exception as exc:
+cli.py:201:            except Exception as exc:
+cli.py:239:        except Exception as exc:
+cli.py:278:            except Exception as exc:
+cli.py:397:    except Exception as exc:
+cli.py:415:    except Exception as exc:
+cli.py:581:        except Exception as exc:
+cli.py:588:        except Exception as exc:
+cli.py:611:        except Exception as exc:
+cli.py:643:        except Exception as exc:
+cli.py:654:        except Exception as exc:
+cli.py:796:        except Exception as exc:
+company_ceo_and_api.py:524:                except Exception:
+company_ceo_and_api.py:1049:            except Exception:
+company_ceo_and_api.py:2185:        except Exception as exc:
+company_ceo_and_api.py:2199:        except Exception as exc:
+company_ceo_and_api.py:2220:        except Exception as exc:
+company_ceo_and_api.py:2241:        except Exception as exc:
+company_ceo_and_api.py:2260:        except Exception as exc:
+company_ceo_and_api.py:2279:        except Exception as exc:
+company_ceo_and_api.py:2297:        except Exception as exc:
+company_ceo_and_api.py:2316:        except Exception as exc:
+company_ceo_and_api.py:2329:        except Exception as exc:
+db.py:106:        except Exception:
+leads.py:54:    except Exception:
+openrouter_proxy.py:195:                except Exception:
+openrouter_proxy.py:264:                except Exception:
+orchestrator.py:131:        except Exception:
+orchestrator.py:146:                except Exception as exc:
+orchestrator.py:184:        except Exception as exc:
+orchestrator.py:237:            except Exception as exc:
+orchestrator.py:244:        except Exception as exc:
+orchestrator.py:350:            except Exception as exc:
+orchestrator.py:431:            except Exception:
+orchestrator.py:435:                    except Exception:
+orchestrator.py:451:                    except Exception as exc:
+orchestrator.py:524:            except Exception as exc:
+quality_and_privacy.py:529:            except Exception as exc:
+service.py:47:        except Exception:
+specs.py:28:        except Exception as exc:
+webapp.py:301:    except Exception as exc:
+webapp.py:306:        except Exception:
+webapp.py:326:    except Exception as exc:
+webapp.py:331:        except Exception:
+webapp.py:385:    except Exception as exc:
+webapp.py:390:        except Exception:
+webapp.py:450:        except Exception:
+webapp.py:518:        except Exception as exc:
+webapp.py:565:        except Exception:
+webapp.py:643:            except Exception as exc:
+webapp.py:677:        except Exception as exc:
+webapp.py:726:        except Exception:
+webapp.py:825:        except Exception as exc:
+webapp.py:903:        except Exception as exc:
+webapp.py:974:        except Exception as exc:
+webapp.py:993:        except Exception as exc:
+webapp.py:1029:            except Exception as exc:
+webapp.py:1040:            except Exception as exc:
+webapp.py:1056:                except Exception as exc:
+webapp.py:1209:    except Exception as exc:

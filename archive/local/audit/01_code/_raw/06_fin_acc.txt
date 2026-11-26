@@ -1,0 +1,7 @@
+278:        snapshot_date: str = "2026-11-05",
+325:        total_out = round(opex_val + cat_totals["capex"] + cat_totals["loan_service"], 2)
+326:        net_cf = round(rev_val - total_out, 2)
+327:        real_profit = round(rev_val - float(unearned_advances) - opex_val, 2)
+328:        closing_cash = round(float(opening_balance) + net_cf, 2)
+414:            starting_cash=closing_cash,
+830:        total_out = round(sum(op.amount for op in outflows), 2)

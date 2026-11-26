@@ -1,0 +1,56 @@
+== network-call markers in tests/ (socket/urlopen/requests/http)
+tests/test_departments_dev_it.py:76:            source_url="https://samara-analytics.ru/market/2026-q4/kuibyshevsky",
+tests/test_departments_dev_it.py:93:            "https://samara-analytics.ru/market/2026-q4/kuibyshevsky",
+tests/test_departments_dev_it.py:211:                source_url="https://internal.baias.local/finance/pnl-2026-10",
+tests/test_departments_dev_it.py:221:                source_url="https://internal.baias.local/finance/rent-2026-10",
+tests/test_departments_dev_it.py:242:            rev_item.source_url, "https://internal.baias.local/finance/pnl-2026-10"
+tests/test_budget_router.py:61:    def fake_urlopen(req, timeout=60):
+tests/test_budget_router.py:64:    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+tests/test_budget_router.py:65:    client = OpenRouterClient(enabled=True, api_key="unit-test-key", base_url="https://openrouter.ai/api/v1",
+tests/test_budget_router.py:92:    monkeypatch.setattr("urllib.request.urlopen", no_network)
+tests/test_budget_router.py:93:    client = OpenRouterClient(enabled=True, api_key="fake", base_url="https://openrouter.ai/api/v1",
+tests/test_budget_router.py:103:    monkeypatch.setattr("urllib.request.urlopen", no_network)
+tests/test_budget_router.py:104:    client = OpenRouterClient(enabled=False, api_key="", base_url="https://openrouter.ai/api/v1",
+tests/test_budget_router.py:118:    monkeypatch.setattr("urllib.request.urlopen", lambda req, timeout=60: FakeResponse({"data": rows}))
+tests/test_budget_router.py:119:    client = OpenRouterClient(enabled=True, api_key="unit-test-key", base_url="https://openrouter.ai/api/v1",
+tests/test_budget_router.py:137:    monkeypatch.setattr("urllib.request.urlopen", lambda req, timeout=60: FakeResponse({"data": rows}))
+tests/test_budget_router.py:138:    client = OpenRouterClient(enabled=True, api_key="unit-test-key", base_url="https://openrouter.ai/api/v1",
+tests/test_budget_router.py:147:    def fake_urlopen(req, timeout=60):
+tests/test_budget_router.py:150:    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+tests/test_budget_router.py:151:    client = OpenRouterClient(enabled=True, api_key="unit-test-key", base_url="https://openrouter.ai/api/v1",
+tests/test_budget_router.py:157:    assert calls == ["https://openrouter.ai/api/v1/models"]
+tests/test_budget_router.py:165:    def fake_urlopen(req, timeout=60):
+tests/test_budget_router.py:169:    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+tests/test_budget_router.py:170:    client = OpenRouterClient(enabled=True, api_key="do-not-print-this-key", base_url="https://openrouter.ai/api/v1",
+tests/test_budget_router.py:173:    assert calls == [("https://openrouter.ai/api/v1/key", "Bearer do-not-print-this-key")]
+tests/test_budget_router.py:187:    def fake_urlopen(req, timeout=60):
+tests/test_budget_router.py:190:    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+tests/test_budget_router.py:213:    monkeypatch.setattr("urllib.request.urlopen", lambda req, timeout=60: FakeResponse(responses.pop(0)))
+tests/test_budget_router.py:228:    monkeypatch.setattr("urllib.request.urlopen", lambda req, timeout=60: FakeResponse(responses.pop(0)))
+tests/test_budget_router.py:229:    client = OpenRouterClient(enabled=True, api_key="unit-test-key", base_url="https://openrouter.ai/api/v1",
+tests/test_budget_router.py:243:                                base_url="https://openrouter.ai/api/v1", max_cost_usd=0.5)
+
+== markers for live/paid API
+tests/test_quality_and_privacy.py:208:            deliverable_description="REST API сервис синхронизации остатков со складом",
+tests/test_quality_and_privacy.py:219:            deliverable_description="Сделать красивый ИИ-модуль",
+tests/test_departments_dev_it.py:13:    ITDeliveryPackage,
+tests/test_departments_dev_it.py:128:        self.assertIn("darkstore_delivery", rec_ids)
+tests/test_departments_dev_it.py:285:            deliverable_description="Сделай чтобы было красиво и современно на твой вкус",
+tests/test_departments_dev_it.py:298:            deliverable_description="REST API для расчёта скидок",
+tests/test_departments_dev_it.py:307:            deliverable_description="HTTP API на базе SQLite для регистрации и выдачи заказов",
+tests/test_departments_dev_it.py:325:    def test_it_02_layer1_failed_tests_block_delivery(self) -> None:
+tests/test_departments_dev_it.py:328:            deliverable_description="Модуль расчёта юнит-экономики заказа",
+tests/test_departments_dev_it.py:351:        package = self.it_dept.execute_and_deliver(
+tests/test_departments_dev_it.py:367:    def test_it_04_layer2_security_violations_block_delivery(self) -> None:
+tests/test_departments_dev_it.py:370:            deliverable_description="CLI-скрипт синхронизации остатков в SQLite",
+tests/test_departments_dev_it.py:395:        package = self.it_dept.execute_and_deliver(
+tests/test_departments_dev_it.py:411:    def test_it_01_03_06_full_3_layer_delivery_package_success(self) -> None:
+tests/test_departments_dev_it.py:414:            deliverable_description="FastAPI + SQLite сервис записи клиентов по боксам",
+tests/test_departments_dev_it.py:454:        package: ITDeliveryPackage = self.it_dept.execute_and_deliver(
+tests/test_departments_dev_it.py:464:        self.assertEqual(package.status, "DELIVERED")
+tests/test_baias_core.py:387:            self.platform.gateway.submit_deliverable(
+tests/test_baias_core.py:406:            self.platform.gateway.submit_deliverable(
+tests/test_budget_router.py:53:def test_openrouter_uses_live_catalog_and_records_provider_reported_cost(tmp_path, monkeypatch, capsys):
+tests/test_setup_proxy.py:271:        assert not thread.is_alive()
+tests/test_deepseek_provider.py:160:    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-deepseek-auto-test-999999")
+tests/test_gui.py:205:    monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-secret")

@@ -1,0 +1,19 @@
+===== Experiment: shipped .env placeholders, router enabled? =====
+Edition root (parent of editions) has no .env -> run with cwd=edition so _load_dotenv picks it up
+
+--- Version_1_OpenRouter_Edition
+ADC_ROUTER_PROVIDER=openrouter
+OPENROUTER_API_KEY=
+ADC_OPENROUTER_ENABLED=true
+router_provider-ish base_url: https://openrouter.ai/api/v1
+openrouter_enabled: True
+api_key[:24]: ''
+
+--- Version_2_DeepSeek_Direct_Edition
+ADC_ROUTER_PROVIDER=deepseek
+DEEPSEEK_API_KEY=sk-ВСТАВЬТЕ_ВАШ_КЛЮЧ_DEEPSEEK_СЮДА
+OPENROUTER_API_KEY=
+ADC_OPENROUTER_ENABLED=true
+router_provider-ish base_url: https://api.deepseek.com/v1
+openrouter_enabled: True
+api_key[:24]: 'sk-ВСТАВЬТЕ_ВАШ_КЛЮЧ_DEE'

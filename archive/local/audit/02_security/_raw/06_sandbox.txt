@@ -1,0 +1,64 @@
+A2.6 — Песочница OpenCode / Docker executor
+
+== docker run argv (полный флаг-набор) ==
+165:            argv = [docker, "run", "--rm", "--init", "--name", task_container,
+166-                    "--network", "none",
+167-                    "--cpus", "2", "--memory", "4g", "--pids-limit", "256",
+168-                    "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true",
+169-                    "--tmpfs", "/tmp:rw,exec,nosuid,nodev,size=1g,mode=1777",
+170-                    "--user", f"{host_uid}:{host_gid}",
+171-                    "--env", "OPENCODE_CONFIG_CONTENT", "--env", "ADC_PROXY_SOCKET=/run/adc-proxy/proxy.sock",
+172-                    "--env", "ADC_PROXY_PORT=43127", "--env", "HOME=/tmp",
+173-                    "--env", "XDG_CONFIG_HOME=/tmp/config", "--env", "XDG_DATA_HOME=/tmp/data",
+174-                    "--env", "XDG_CACHE_HOME=/tmp/cache", "--env", "NO_COLOR=1",
+175-                    "--volume", f"{workspace}:/workspace:rw",
+176-                    "--mount", f"type=bind,source={proxy.socket_dir},target=/run/adc-proxy,readonly",
+177-                    "--workdir", "/workspace", self.image, "run"]
+178-            if model:
+179-                argv.extend(["--model", model])
+180-            if agent:
+181-                argv.extend(["--agent", agent])
+182-            argv.extend(["--dir", "/workspace", prompt])
+183-            child_env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+184-                         "OPENCODE_CONFIG_CONTENT": config_content,
+185-                         "ADC_PROXY_SOCKET": "/run/adc-proxy/proxy.sock", "ADC_PROXY_PORT": "43127"}
+
+== Unix-сокет прокси: права и токен ==
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/openrouter_proxy.py:69:        self.token = secrets.token_urlsafe(32)
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/openrouter_proxy.py:182:            def _authenticated(self) -> bool:
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/openrouter_proxy.py:186:                if not self._authenticated():
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/openrouter_proxy.py:199:                if not self._authenticated():
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/openrouter_proxy.py:345:            self._socket_dir = Path(tempfile.mkdtemp(prefix="adc-task-proxy-"))
+
+== container_base_url: какой адрес получает контейнер ==
+    @property
+    def container_base_url(self) -> str:
+        if not self._server:
+            raise RuntimeError("Proxy has not been started")
+        if self.transport == "unix":
+            return f"http://127.0.0.1:{self.bridge_port}/api/v1"
+        return f"http://127.0.0.1:{self._server.server_address[1]}/api/v1"
+
+== Мосты (bridge) внутри образа? ==
+tests/test_setup_proxy.py:140:    bridge_spec = importlib.util.spec_from_file_location("adc_opencode_proxy_bridge", Path(__file__).resolve().parents[1] / "scripts/opencode_proxy_bridge.py")
+docs/ARCHITECTURE.md:30:| `scripts/opencode_proxy_bridge.py` | Local loopback bridge inside `--network none` container; carries HTTP through Unix socket only |
+
+== Dockerfile.executor: существует ли файл ==
+ls: невозможно получить доступ к 'source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/Dockerfile.executor': Нет такого файла или каталога
+== cli.py: сборка executor-образа требует файл ==
+def _build_executor_image(context: Path) -> dict:
+    docker = shutil.which("docker")
+    dockerfile = context / "Dockerfile.executor"
+    if not docker:
+        raise RuntimeError("Docker CLI is not installed")
+    if not dockerfile.is_file():
+        raise RuntimeError(f"{dockerfile} not found; run this command from the AI Dev Company source directory")
+    result = subprocess.run([docker, "build", "--file", str(dockerfile), "--tag",
+                             "ai-dev-company-opencode:latest", str(context.resolve())],
+                            text=True, check=False)
+    if result.returncode != 0:
+        raise RuntimeError(f"Docker executor image build failed with exit code {result.returncode}")
+    return {"image": "ai-dev-company-opencode:latest", "built": True}
+
+== docker-compose V2: нет проброса docker.sock? ==
+docker.sock не монтируется (ОК)

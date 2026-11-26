@@ -1,0 +1,11 @@
+===== FALSE-GREEN #2: test passes, but "contributions" are fixed strings =====
+status: COMPLETED
+contributions (what the test asserts presence of):
+  'development': "Lead department 'development' prepared primary deliverable for 'Миграция кластера БД'."
+  'it': "Participant department 'it' verified constraints and co-signed section."
+  'finance': "Participant department 'finance' verified constraints and co-signed section."
+
+artifact keys: ['artifact_id', 'artifact_type', 'company_id', 'created_at', 'filename', 'is_demo', 'metadata', 'path']
+
+=> No budget number, no SLA, no downtime estimate was computed anywhere.
+=> departments_dev_it / departments_fin_acc were never imported (see 14_*.log).

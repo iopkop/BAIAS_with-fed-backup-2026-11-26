@@ -1,0 +1,8 @@
+{
+  "product_keywords": ["industrial sensor", "automation", "electronic component", "industrial equipment"],
+  "positive_keywords": ["distributor", "wholesaler", "importer"],
+  "target_countries": ["Germany", "Poland", "Sweden"],
+  "target_company_types": ["distributor", "wholesaler", "importer"],
+  "excluded_keywords": ["consumer-only", "sanctioned"],
+  "minimum_score": 55
+}

@@ -1,0 +1,52 @@
+== unittest discover (top-level, pattern test_*.py) PYTHONPATH=src, offline
+
+======================================================================
+ERROR: test_orchestrator (unittest.loader._FailedTest.test_orchestrator)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_orchestrator
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/home/bazil/Документы/deepseek-harness/BAIAS/audit/baias-deepseek/BAIAS_v1.0_DeepSeek_Edition/tests/test_orchestrator.py", line 4, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_recovery (unittest.loader._FailedTest.test_recovery)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_recovery
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/home/bazil/Документы/deepseek-harness/BAIAS/audit/baias-deepseek/BAIAS_v1.0_DeepSeek_Edition/tests/test_recovery.py", line 3, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+======================================================================
+ERROR: test_setup_proxy (unittest.loader._FailedTest.test_setup_proxy)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_setup_proxy
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/home/bazil/Документы/deepseek-harness/BAIAS/audit/baias-deepseek/BAIAS_v1.0_DeepSeek_Edition/tests/test_setup_proxy.py", line 12, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+
+----------------------------------------------------------------------
+Ran 62 tests in 0.062s
+
+FAILED (errors=12)
+[exit 1]

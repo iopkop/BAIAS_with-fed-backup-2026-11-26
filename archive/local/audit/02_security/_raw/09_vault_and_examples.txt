@@ -1,0 +1,35 @@
+A2.9 — ObsidianVault и прочие включённые данные (V2 не задет, но архив содержит)
+
+== .obsidian/plugins/obsidian-git/data.json — есть ли токены/пароли ==
+ключи: ['autoBackupAfterFileChange', 'autoPullInterval', 'autoPullOnBoot', 'autoPushInterval', 'autoSaveInterval', 'commitDateFormat', 'commitMessage', 'differentIntervalCommitAndPush', 'disablePush', 'pullBeforePush', 'showStatusBar', 'syncMethod']
+чувствительные ключи: НЕТ
+
+== .gitignore в vault ИСКЛЮЧАЕТ data.json — но файл В АРХИВЕ (игнор не применён при упаковке) ==
+1:.obsidian/workspace.json
+4:.obsidian/plugins/*/data.json
+6:_meta/sync.log
+-rw-rw-r-- 1 bazil bazil 1773 ноя  1 18:33 source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/ObsidianVault-BAIAS/_meta/sync.log
+-rw-rw-r-- 1 bazil bazil  370 ноя  1 13:25 source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/ObsidianVault-BAIAS/.obsidian/plugins/obsidian-git/data.json
+-rw-rw-r-- 1 bazil bazil 6946 ноя  4 16:19 source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/ObsidianVault-BAIAS/.obsidian/workspace.json
+
+== Метаданные рабочего места: пути и имена личных заметок ==
+lastOpenFiles: ["Projects/BAIAS/План развития всего BAIAS/_Индекс.md", "Projects/BAIAS/План развития всего BAIAS/ТЗ v1.3 — BAIAS.md", "_tools/skills/dev-team/SKILL.md", "_tools/skills/obsidian/SKILL.md", "README.md", "Home.md", "_tools/Промт для установки контроля и уменьшения расходов.md", "Projects/BAIAS/План развития всего BAIAS/для сани ии это не вам.md", "Projects/BAIAS/План развития всего BAIAS/Транскрипт допроса — BAIAS.md", "Projects/BAIAS/ADC отдел", "Projects/BAIAS/План развития всего BAIAS/development-plan.md", "Projects/BAIAS/План развития всего BAIAS", "Projects/Без названия.md", "Projects/BAIAS", "Projects/BAIAS/ADC отдел/ADC-before-omniroute/Files/docs/ARCHITECTURE.md.md", "Projects/BAIAS/ADC отдел/ADC-before-omniroute/Files/docs/BACKUP_RESTORE_RU.md.md", "Projects/BAIAS/ADC отдел/ADC-before-omniroute/Files/docs/GUI_AUDIT_RU.md.md", "Projects/ADC-before-omniroute/Files/docs/B2B_AGENT_RU.md.md", "_tools/AGENT-SETUP.md", "_tools/skills/obsidian", "_tools/obsidian-tools/obsidian", "_tools/skills/dev-team", "_tools/obsidian-tools/obsidian.mjs", "_tools/skills", "_tools/obsidian-tools", "_tools/README.md", "_tools", "Projects/ADC-current/Files/docs/B2B_AGENT_RU.md.md"]
+
+== askpass.sh: скрипт obsidian-git отправляет токен на loopback (плагин, не код BAIAS) ==
+#!/bin/sh
+
+if ! command -v curl >/dev/null 2>&1; then
+    echo "Obsidian Git authentication requires curl" >&2
+    exit 1
+fi
+
+printf '%s\n%s' "$OBSIDIAN_GIT_ASKPASS_TOKEN" "$1" | curl -q \
+
+== Дублирование личных данных: размер vault и наличие копий исходников ==
+3,5M	source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/ObsidianVault-BAIAS
+96
+
+== examples/leads.sample.csv: реальные ПДн или синтетика ==
+company_name,domain,country,company_type,description,contact_email,source_name,source_url,source_date
+Nordic Sensor Distribution AB,https://nordic-sensor.invalid,Sweden,distributor,Industrial sensor and automation equipment distributor,info@nordic-sensor.invalid,Synthetic B2B Directory,https://directory.invalid/nordic-sensor,2026-10-20
+Hansa Electronic Components GmbH,https://hansa-components.invalid,Germany,wholesaler,Wholesaler and importer of industrial equipment and electronic component systems,sales@hansa-components.invalid,Synthetic B2B Directory,https://directory.invalid/hansa-components,2026-10-20

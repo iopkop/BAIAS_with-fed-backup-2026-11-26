@@ -1,0 +1,14 @@
+313:        eval_date = as_of_date or date(2026, 11, 5)
+721:        eval_date = as_of_date or date(2026, 11, 5)
+850:        eval_date = as_of_date or date(2026, 11, 5)
+1071:        eval_date = as_of_date or date(2026, 11, 5)
+1614:        auth_configured: bool = True,
+1658:        if not auth_configured:
+1664:                    description="Не настроена проверка аутентификации/авторизации доступа (auth_configured=False).",
+1685:            and auth_configured
+1694:            auth_verified=bool(auth_configured),
+1704:        auth_configured: bool = True,
+1716:        eval_date = as_of_date or date(2026, 11, 5)
+1729:            auth_configured=auth_configured,
+1822:                "layer3_package_complete": True,
+1853:            delivered_files=sorted(code_files.keys()),

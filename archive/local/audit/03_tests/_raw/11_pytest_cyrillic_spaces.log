@@ -1,0 +1,13 @@
+===== Reproducibility: path with Cyrillic + spaces =====
+/tmp/Аудит BAIAS тест путь/a b c/Version_2_DeepSeek_Direct_Edition
+
+$ env -u ... $PY -m pytest -q -p no:cacheprovider   (cwd = cyrillic+spaces path)
+E       assert 422 == 200
+E        +  where 422 = <Response [422 Unprocessable Content]>.status_code
+
+/tmp/Аудит BAIAS тест путь/a b c/Version_2_DeepSeek_Direct_Edition/tests/test_gui.py:229: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_gui.py::test_settings_expose_existing_role_routes_without_flattening_them
+FAILED tests/test_gui.py::test_settings_save_role_routes_separately_from_opencode_model
+2 failed, 186 passed, 14 subtests passed in 15.29s
+[exit 1] [elapsed_ms=16801]

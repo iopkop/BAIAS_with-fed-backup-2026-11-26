@@ -1,0 +1,114 @@
+===== Reproducibility: EXACT documented procedure (01_ИНСТРУКЦИЯ §Шаг 1-2) =====
+$ python3 -m venv audit/.venv-documented && . .venv-documented/bin/activate
+$ pip install -U pip
+$ pip install -e ".[gui,dev]"      # cwd = Version_2_DeepSeek_Direct_Edition
+WARNING: The directory '/home/bazil/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Requirement already satisfied: pip in /home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv-documented/lib/python3.13/site-packages (25.1.1)
+Collecting pip
+  Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 1.4 MB/s eta 0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 25.1.1
+    Uninstalling pip-25.1.1:
+      Successfully uninstalled pip-25.1.1
+Successfully installed pip-26.3
+
+--- tail of pip install -e ".[gui,dev]":
+Successfully built ai-dev-company
+Installing collected packages: typing-extensions, python-multipart, pypdf, pygments, pluggy, packaging, iniconfig, idna, h11, click, annotated-types, annotated-doc, ai-dev-company, uvicorn, typing-inspection, pytest, pydantic-core, opentelemetry-api, anyio, starlette, pydantic, fastapi
+
+Successfully installed ai-dev-company-0.5.0 annotated-doc-0.0.5 annotated-types-0.8.0 anyio-4.16.0 click-8.5.0 fastapi-0.162.0 h11-0.16.0 idna-3.20 iniconfig-2.3.1 opentelemetry-api-1.45.2 packaging-26.3 pluggy-1.7.0 pydantic-2.14.3 pydantic-core-2.50.4 pygments-2.21.0 pypdf-6.21.4 pytest-9.2.0 python-multipart-0.0.33 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.54.0
+
+--- installed packages:
+Package           Version Editable project location
+----------------- ------- ---------------------------------------------------------------------------------------------------------------------------
+ai-dev-company    0.5.0   /home/bazil/Документы/deepseek-harness/BAIAS/audit/_work/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition
+annotated-doc     0.0.5
+annotated-types   0.8.0
+anyio             4.16.0
+click             8.5.0
+fastapi           0.162.0
+h11               0.16.0
+idna              3.20
+iniconfig         2.3.1
+opentelemetry-api 1.45.2
+packaging         26.3
+pip               26.3
+pluggy            1.7.0
+pydantic          2.14.3
+pydantic_core     2.50.4
+Pygments          2.21.0
+pypdf             6.21.4
+pytest            9.2.0
+python-multipart  0.0.33
+starlette         1.10.0
+typing_extensions 4.16.0
+typing-inspection 0.4.5
+uvicorn           0.54.0
+
+--- now the documented command: $ pytest
+    raise RuntimeError(
+E   RuntimeError: The starlette.testclient module requires the httpx2 package to be installed.
+E   You can install this with:
+E       $ pip install httpx2
+______________________ ERROR collecting tests/test_gui.py ______________________
+tests/test_gui.py:9: in <module>
+    from fastapi.testclient import TestClient
+../../../.venv-documented/lib/python3.13/site-packages/fastapi/testclient.py:1: in <module>
+    from starlette.testclient import TestClient as TestClient  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../../.venv-documented/lib/python3.13/site-packages/starlette/testclient.py:34: in <module>
+    raise RuntimeError(
+E   RuntimeError: The starlette.testclient module requires the httpx2 package to be installed.
+E   You can install this with:
+E       $ pip install httpx2
+=========================== short test summary info ============================
+ERROR tests/test_company_ceo_and_api.py - RuntimeError: The starlette.testcli...
+ERROR tests/test_gui.py - RuntimeError: The starlette.testclient module requi...
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+============================== 2 errors in 0.59s ===============================
+[pytest exit 2]
+
+===== Step 2: after installing the two UNDECLARED test deps =====
+$ pip install httpx2 reportlab
+WARNING: The directory '/home/bazil/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Collecting httpx2
+  Downloading httpx2-2.16.0-py3-none-any.whl.metadata (10 kB)
+Collecting reportlab
+  Downloading reportlab-5.1.0-py3-none-any.whl.metadata (1.6 kB)
+Requirement already satisfied: anyio>=4.10 in /home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv-documented/lib/python3.13/site-packages (from httpx2) (4.16.0)
+Collecting httpcore2==2.16.0 (from httpx2)
+  Downloading httpcore2-2.16.0-py3-none-any.whl.metadata (27 kB)
+Requirement already satisfied: idna>=3.18 in /home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv-documented/lib/python3.13/site-packages (from httpx2) (3.20)
+Collecting truststore>=0.10 (from httpx2)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Requirement already satisfied: h11>=0.16 in /home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv-documented/lib/python3.13/site-packages (from httpcore2==2.16.0->httpx2) (0.16.0)
+Collecting pillow>=9.0.0 (from reportlab)
+  Downloading pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting charset-normalizer (from reportlab)
+  Downloading charset_normalizer-3.5.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (46 kB)
+Requirement already satisfied: typing_extensions>=4.16.0 in /home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv-documented/lib/python3.13/site-packages (from anyio>=4.10->httpx2) (4.16.0)
+Downloading httpx2-2.16.0-py3-none-any.whl (97 kB)
+Downloading httpcore2-2.16.0-py3-none-any.whl (85 kB)
+Downloading reportlab-5.1.0-py3-none-any.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 5.0 MB/s  0:00:00
+Downloading pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 5.9 MB/s  0:00:01
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading charset_normalizer-3.5.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (254 kB)
+Installing collected packages: truststore, pillow, charset-normalizer, reportlab, httpcore2, httpx2
+
+Successfully installed charset-normalizer-3.5.2 httpcore2-2.16.0 httpx2-2.16.0 pillow-13.0.0 reportlab-5.1.0 truststore-0.10.5
+
+--- $ pytest   (now with httpx2 + reportlab installed)
+E       assert 422 == 200
+E        +  where 422 = <Response [422 Unprocessable Content]>.status_code
+
+/home/bazil/Документы/deepseek-harness/BAIAS/audit/_work/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/tests/test_gui.py:229: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_gui.py::test_settings_expose_existing_role_routes_without_flattening_them
+FAILED tests/test_gui.py::test_settings_save_role_routes_separately_from_opencode_model
+======================== 2 failed, 186 passed in 11.00s ========================
+[pytest exit 1]

@@ -1,0 +1,49 @@
+== CLI --help
+usage: adc [-h]
+           {gui,init,plan,plan-ai,spec-generate,extract-spec,status,approvals,approve,agents,run-task,parallel-review,models,leads-import,leads-list,leads-export,lead-status,lead-draft,drafts,draft-approve,reply-classify,report,audit,budget,budget-reservations,budget-reconcile,recover,backup,restore,setup,doctor,executor-build,develop,run-ready,task-resolve} ...
+
+AI Dev Company — безопасный Python-оркестратор
+
+positional arguments:
+  {gui,init,plan,plan-ai,spec-generate,extract-spec,status,approvals,approve,agents,run-task,parallel-review,models,leads-import,leads-list,leads-export,lead-status,lead-draft,drafts,draft-approve,reply-classify,report,audit,budget,budget-reservations,budget-reconcile,recover,backup,restore,setup,doctor,executor-build,develop,run-ready,task-resolve}
+    gui                 Launch the Russian web UI for ADC
+    init                Create a project without overwriting existing projects
+    plan                Create an offline deterministic fallback plan
+    plan-ai             Ask the AI CEO to analyze a saved specification and
+                        create a dependency-aware plan
+    spec-generate       Draft a technical specification from the saved plain-
+                        language project brief
+    extract-spec        Extract PDF/TXT/Markdown specification
+    approve             Approve/reject a task or critical operation
+    agents              Show built-in and dynamically assigned roles
+    run-task            Run one approved task through the isolated OpenCode
+                        executor
+    parallel-review     Parallel non-editing agent reviews via OpenRouter
+    models              List current OpenRouter models and their public prices
+    leads-import        Import an approved-source CSV and score leads
+    leads-list          List scored leads
+    leads-export        Export leads and provenance to CSV
+    lead-status         Record an explicit human change in lead pipeline
+                        status
+    lead-draft          Create an unsent outreach draft
+    drafts              List drafts; no sending integration exists
+    draft-approve       Record human approval for one draft; does not send it
+    reply-classify      Classify an inbound reply using a transparent keyword
+                        heuristic
+    report              Show lead funnel, draft states, errors and costs
+    audit               Show recent audit events
+    budget              Show global monthly/daily budget
+    budget-reservations
+                        List pending/unknown budget reservations for review
+    budget-reconcile    Reconcile an unknown reservation against provider
+                        billing after human review
+    recover             Mark stale in-flight tasks interrupted after a crash
+                        (explicit confirmation required)
+[exit 0]
+
+== smoke_cli.py --help
+SMOKE RESULT=PASS
+PROJECT_ID=b2b-finder; TASKS=7; LEADS=2; QUALIFIED=2; APPROVED_DRAFTS=1
+Assertions: idempotent planning, CSV provenance and dedup, ICP score explanations, human status changes, draft approval, export, SQLite backup/restore.
+External API calls: none. OpenCode invoked: no. Message sender invoked: no.
+[exit 0]

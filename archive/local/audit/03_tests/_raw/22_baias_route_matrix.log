@@ -1,0 +1,4 @@
+===== MINIMAL REPRO: GET /api/baias/companies on the REAL app (as wired by webapp.py) =====
+GET /api/baias/modes                       -> HTTP 200 {"modes":[{"code":"A","slug":"startup_from_scratch","title":"Создание стартапа с нуля","description":"Полный ц
+GET /api/baias/companies                   -> HTTP 500 Internal Server Error
+POST /api/baias/tools/privacy-scrub         -> HTTP 500 Internal Server Error

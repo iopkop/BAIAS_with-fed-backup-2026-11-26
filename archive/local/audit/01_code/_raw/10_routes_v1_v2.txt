@@ -1,0 +1,43 @@
+# V1 vs V2 route comparison (corrected by code-auditor: earlier version compared V2 with itself)
+## V1 file: source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_1_OpenRouter_Edition/src/ai_dev_company/company_ceo_and_api.py
+2332 source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_1_OpenRouter_Edition/src/ai_dev_company/company_ceo_and_api.py
+## V2 file: source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/company_ceo_and_api.py
+2332 source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/company_ceo_and_api.py
+
+## diff V1 vs V2:
+IDENTICAL (byte-for-byte, diff exit 0)
+
+## sha256:
+0e15bc58d89e2b175307d32f45e48d4bd363d039ac7c717e55bfbba39b22e68d  source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_1_OpenRouter_Edition/src/ai_dev_company/company_ceo_and_api.py
+0e15bc58d89e2b175307d32f45e48d4bd363d039ac7c717e55bfbba39b22e68d  source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/company_ceo_and_api.py
+
+## route decorators V1:
+2142:    @router.get("/modes")
+2150:    @router.get("/companies")
+2155:    @router.post("/tools/privacy-scrub")
+2168:    @router.post("/companies", status_code=201)
+2188:    @router.get("/companies/{company_id}")
+2202:    @router.post("/companies/{company_id}/mode")
+2223:    @router.post("/companies/{company_id}/keys", status_code=201)
+2244:    @router.get("/companies/{company_id}/keys")
+2263:    @router.post("/companies/{company_id}/tasks", status_code=201)
+2282:    @router.get("/companies/{company_id}/tasks")
+2300:    @router.post("/companies/{company_id}/assistant-cycle")
+2319:    @router.post("/pricing/quote")
+
+## route decorators V2:
+2142:    @router.get("/modes")
+2150:    @router.get("/companies")
+2155:    @router.post("/tools/privacy-scrub")
+2168:    @router.post("/companies", status_code=201)
+2188:    @router.get("/companies/{company_id}")
+2202:    @router.post("/companies/{company_id}/mode")
+2223:    @router.post("/companies/{company_id}/keys", status_code=201)
+2244:    @router.get("/companies/{company_id}/keys")
+2263:    @router.post("/companies/{company_id}/tasks", status_code=201)
+2282:    @router.get("/companies/{company_id}/tasks")
+2300:    @router.post("/companies/{company_id}/assistant-cycle")
+2319:    @router.post("/pricing/quote")
+
+## privacy-scrub occurrences V1: 1  V2: 1
+## privacy-scrub in source_prior (previous build): 0

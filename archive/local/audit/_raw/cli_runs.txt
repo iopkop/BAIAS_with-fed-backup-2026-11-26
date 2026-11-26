@@ -1,0 +1,97 @@
+== CLI --help via PYTHONPATH=src (system python3)
+usage: adc [-h]
+           {gui,init,plan,plan-ai,spec-generate,extract-spec,status,approvals,approve,agents,run-task,parallel-review,models,leads-import,leads-list,leads-export,lead-status,lead-draft,drafts,draft-approve,reply-classify,report,audit,budget,budget-reservations,budget-reconcile,recover,backup,restore,setup,doctor,executor-build,develop,run-ready,task-resolve} ...
+
+AI Dev Company — безопасный Python-оркестратор
+
+positional arguments:
+[exit 0]
+
+== CLI --help via audit venv python
+usage: adc [-h]
+           {gui,init,plan,plan-ai,spec-generate,extract-spec,status,approvals,approve,agents,run-task,parallel-review,models,leads-import,leads-list,leads-export,lead-status,lead-draft,drafts,draft-approve,reply-classify,report,audit,budget,budget-reservations,budget-reconcile,recover,backup,restore,setup,doctor,executor-build,develop,run-ready,task-resolve} ...
+
+[exit 0]
+
+== CLI --version
+usage: adc [-h]
+           {gui,init,plan,plan-ai,spec-generate,extract-spec,status,approvals,approve,agents,run-task,parallel-review,models,leads-import,leads-list,leads-export,lead-status,lead-draft,drafts,draft-approve,reply-classify,report,audit,budget,budget-reservations,budget-reconcile,recover,backup,restore,setup,doctor,executor-build,develop,run-ready,task-resolve} ...
+adc: error: the following arguments are required: command
+[exit 2]
+
+== adc doctor (offline, no key) in scratch dir
+{
+  "ready": false,
+  "checks": [
+    {
+      "check": "python_version",
+      "ok": true,
+      "detail": "3.13.5 (requires >=3.11)"
+    },
+    {
+      "check": "workspace_writable",
+      "ok": true,
+      "detail": "/home/bazil/Документы/deepseek-harness/BAIAS/audit/_work_t4/doctor-lcII/ws"
+    },
+    {
+      "check": "openrouter_enabled",
+      "ok": false,
+      "detail": "ADC_OPENROUTER_ENABLED"
+    },
+    {
+      "check": "openrouter_key_present",
+      "ok": false,
+      "detail": "OPENROUTER_API_KEY is missing"
+    },
+    {
+      "check": "ceo_model_route",
+      "ok": false,
+      "detail": "configure ADC_MODEL_ROUTES_JSON / run adc setup"
+    },
+    {
+      "check": "opencode_enabled",
+      "ok": false,
+      "detail": "ADC_OPENCODE_ENABLED"
+    },
+    {
+      "check": "opencode_model_configured",
+      "ok": false,
+      "detail": "run adc setup to select an OpenCode model"
+    },
+    {
+      "check": "git_cli",
+[exit 1]
+[exit marker] }
+ready= False
+OK   python_version | 3.13.5 (requires >=3.11)
+OK   workspace_writable | /home/bazil/Документы/deepseek-harness/BAIAS/audit/_work_t4/doctor2-S3aR/ws
+FAIL openrouter_enabled | ADC_OPENROUTER_ENABLED
+FAIL openrouter_key_present | OPENROUTER_API_KEY is missing
+FAIL ceo_model_route | configure ADC_MODEL_ROUTES_JSON / run adc setup
+FAIL opencode_enabled | ADC_OPENCODE_ENABLED
+FAIL opencode_model_configured | run adc setup to select an OpenCode model
+OK   git_cli | /usr/bin/git
+FAIL docker_cli | docker CLI not found
+FAIL opencode_executor_image | executor image or Docker daemon is not ready
+FAIL openrouter_api_key_valid | OpenRouter disabled
+FAIL openrouter_api | OpenRouter disabled
+FAIL configured_models | OpenRouter disabled
+FAIL configured_models_priced | OpenRouter disabled
+FAIL opencode_model_tool_support | OpenRouter disabled
+ready= False
+OK   python_version | 3.13.5 (requires >=3.11)
+OK   workspace_writable | /home/bazil/Документы/deepseek-harness/BAIAS/audit/_work_t4/doc3-DhyJ/ws
+OK   openrouter_enabled | ADC_OPENROUTER_ENABLED
+OK   openrouter_key_present | key is configured
+OK   ceo_model_route | CEO route configured
+FAIL opencode_enabled | ADC_OPENCODE_ENABLED
+OK   opencode_model_configured | openrouter/deepseek-chat
+OK   git_cli | /usr/bin/git
+FAIL docker_cli | docker CLI not found
+FAIL opencode_executor_image | executor image or Docker daemon is not ready
+SKIP openrouter_api_key_valid | skipped (--no-network; key validity was not checked)
+SKIP openrouter_api | skipped (--no-network)
+SKIP configured_models | skipped (--no-network)
+SKIP configured_models_priced | skipped (--no-network)
+SKIP opencode_model_tool_support | skipped (--no-network)
+[doctor --no-network with .env, dummy key, exit 1]

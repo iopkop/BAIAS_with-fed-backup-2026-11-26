@@ -1,0 +1,28 @@
+===== RUNTIME PROOF: CEO "completes" a finance task without invoking departments_fin_acc =====
+classes available to CEO: ['CompanyCEO', 'object']
+department modules importable but loaded in sys.modules?
+  ai_dev_company.departments_fin_acc: in sys.modules = False
+  ai_dev_company.departments_dev_it: in sys.modules = False
+
+CompanyCEO.coordinate_task source (first 20 lines):
+    def coordinate_task(self, company_id: str, task_id: str) -> dict[str, Any]:
+        clean_id = self.instance_manager.validate_company_id(company_id)
+        task = self.task_queue.get_task(clean_id, task_id)
+        exec_ctx = self.key_vault.resolve_execution_context(
+            clean_id, consume_demo_quota=True
+        )
+
+        lead = task["lead_department"]
+        participants = task["participant_departments"]
+        contributions: dict[str, str] = {
+            lead: f"Lead department '{lead}' prepared primary deliverable for '{task['title']}'."
+        }
+        for part in participants:
+            contributions[part] = (
+                f"Participant department '{part}' verified constraints and co-signed section."
+            )
+
+        resolution_text = (
+
+signature: (self, company_id: 'str', task_id: 'str') -> 'dict[str, Any]'
+-> takes only (company_id, task_id); NO department object, NO router/LLM, NO statement data.

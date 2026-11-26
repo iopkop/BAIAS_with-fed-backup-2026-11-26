@@ -1,0 +1,749 @@
+=== STARTUP TEST AUDIT: raw pytest run ===
+date: 2026-11-05T22:59:42+04:00
+cwd: /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform
+python: Python 3.13.5
+pytest: pytest 9.2.0
+command: timeout 600 env -u DEEPSEEK_API_KEY PYTHONPATH=src /home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv/bin/python -m pytest -q
+=== OUTPUT ===
+........................................................................ [ 38%]
+.......................................................... [ 70%]
+.......................................................                  [100%]
+185 passed, 14 subtests passed in 24.47s
+exit_code: 0
+
+=== (а) compileall ===
+command: env -u DEEPSEEK_API_KEY /home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv/bin/python -m compileall -q src scripts
+exit_code: 0
+--- files compiled ---
+30
+
+=== (б) CLI --help ===
+command: env -u DEEPSEEK_API_KEY PYTHONPATH=src timeout 60 /home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv/bin/python -m ai_dev_company.cli --help
+exit_code: 0
+--- first 60 lines ---
+usage: adc [-h]
+           {gui,init,plan,plan-ai,spec-generate,extract-spec,status,approvals,approve,agents,run-task,parallel-review,models,leads-import,leads-list,leads-export,lead-status,lead-draft,drafts,draft-approve,reply-classify,report,audit,budget,budget-reservations,budget-reconcile,recover,backup,restore,setup,doctor,executor-build,develop,run-ready,task-resolve} ...
+
+AI Dev Company — безопасный Python-оркестратор
+
+positional arguments:
+  {gui,init,plan,plan-ai,spec-generate,extract-spec,status,approvals,approve,agents,run-task,parallel-review,models,leads-import,leads-list,leads-export,lead-status,lead-draft,drafts,draft-approve,reply-classify,report,audit,budget,budget-reservations,budget-reconcile,recover,backup,restore,setup,doctor,executor-build,develop,run-ready,task-resolve}
+    gui                 Launch the Russian web UI for ADC
+    init                Create a project without overwriting existing projects
+    plan                Create an offline deterministic fallback plan
+    plan-ai             Ask the AI CEO to analyze a saved specification and
+                        create a dependency-aware plan
+    spec-generate       Draft a technical specification from the saved plain-
+                        language project brief
+    extract-spec        Extract PDF/TXT/Markdown specification
+    approve             Approve/reject a task or critical operation
+    agents              Show built-in and dynamically assigned roles
+    run-task            Run one approved task through the isolated OpenCode
+                        executor
+    parallel-review     Parallel non-editing agent reviews via OpenRouter
+    models              List current OpenRouter models and their public prices
+    leads-import        Import an approved-source CSV and score leads
+    leads-list          List scored leads
+    leads-export        Export leads and provenance to CSV
+    lead-status         Record an explicit human change in lead pipeline
+                        status
+    lead-draft          Create an unsent outreach draft
+    drafts              List drafts; no sending integration exists
+    draft-approve       Record human approval for one draft; does not send it
+    reply-classify      Classify an inbound reply using a transparent keyword
+                        heuristic
+    report              Show lead funnel, draft states, errors and costs
+    audit               Show recent audit events
+    budget              Show global monthly/daily budget
+    budget-reservations
+                        List pending/unknown budget reservations for review
+    budget-reconcile    Reconcile an unknown reservation against provider
+                        billing after human review
+    recover             Mark stale in-flight tasks interrupted after a crash
+                        (explicit confirmation required)
+    backup              Create and integrity-check a SQLite backup
+    restore             Restore a database backup (destructive, requires
+                        --confirm)
+    setup               Validate OpenRouter key, select a model and configure
+                        the executor
+    doctor              Check whether AI CEO, OpenRouter and coding executor
+                        are ready
+    executor-build      Build the isolated OpenCode Docker image
+    develop             AI CEO plans a project and optionally starts low-risk
+                        coding tasks
+    run-ready           Resume a project and run sequential tasks whose
+                        dependencies and approvals are ready
+    task-resolve        Record a human verification after manually resolving a
+                        failed/merge-conflicted task
+
+options:
+  -h, --help            show this help message and exit
+--- total lines: 57
+
+=== (в) scripts/smoke_cli.py ===
+command: env -u DEEPSEEK_API_KEY timeout 180 /home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv/bin/python scripts/smoke_cli.py
+exit_code: 0
+SMOKE RESULT=PASS
+PROJECT_ID=b2b-finder; TASKS=7; LEADS=2; QUALIFIED=2; APPROVED_DRAFTS=1
+Assertions: idempotent planning, CSV provenance and dedup, ICP score explanations, human status changes, draft approval, export, SQLite backup/restore.
+External API calls: none. OpenCode invoked: no. Message sender invoked: no.
+--- total lines: 4
+
+=== (г) scripts/smoke_gui.py ===
+command: env -u DEEPSEEK_API_KEY timeout 180 /home/bazil/Документы/deepseek-harness/BAIAS/audit/.venv/bin/python scripts/smoke_gui.py
+exit_code: 0
+PASS: live local GUI started and served /, /static/app.js, /api/health, /api/dashboard
+PASS: unconfigured OpenRouter/OpenCode are reported truthfully; no external API was called
+--- total lines: 2
+
+=== (д) импорты после удаления deepseek_direct.py / test_deepseek_live.py ===
+--- существование удалённых файлов ---
+ABSENT (ожидаемо): src/ai_dev_company/deepseek_direct.py
+ABSENT (ожидаемо): scripts/test_deepseek_live.py
+ABSENT (ожидаемо): tests/test_deepseek_provider.py
+--- упоминания deepseek_direct / test_deepseek_live / deepseek (case-insensitive) по всей сборке, кроме исходных материалов ---
+grep_match_count: 0
+--- импорт всех подмодулей пакета ---
+submodules=26 ok=26 failed=0
+deepseek_direct import -> ModuleNotFoundError (ожидаемо): No module named 'ai_dev_company.deepseek_direct'
+exit_code_imports: 0
+
+=== (e) pyproject.toml ===
+--- full content ---
+     1	[build-system]
+     2	requires = ["setuptools>=68", "wheel"]
+     3	build-backend = "setuptools.build_meta"
+     4	
+     5	[project]
+     6	name = "ai-dev-company"
+     7	version = "0.5.0"
+     8	description = "Safety-first AI development orchestrator"
+     9	readme = "README.md"
+    10	requires-python = ">=3.11"
+    11	dependencies = []
+    12	
+    13	[project.optional-dependencies]
+    14	dev = ["pytest>=8.0"]
+    15	pdf = ["pypdf>=5.0,<7"]
+    16	gui = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.9,<1", "pypdf>=5.0,<7"]
+    17	all = ["pytest>=8.0", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.9,<1", "pypdf>=5.0,<7"]
+    18	
+    19	[project.scripts]
+    20	adc = "ai_dev_company.cli:main"
+    21	adc-gui = "ai_dev_company.webapp:main"
+    22	
+    23	[tool.setuptools.packages.find]
+    24	where = ["src"]
+    25	
+    26	[tool.setuptools.package-data]
+    27	ai_dev_company = ["web/*.html", "web/*.css", "web/*.js"]
+    28	
+    29	[tool.pytest.ini_options]
+    30	testpaths = ["tests"]
+    31	pythonpath = ["src"]--- dependencies lines ---
+11:dependencies = []
+12-
+13:[project.optional-dependencies]
+14-dev = ["pytest>=8.0"]
+15-pdf = ["pypdf>=5.0,<7"]
+16-gui = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.9,<1", "pypdf>=5.0,<7"]
+17-all = ["pytest>=8.0", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.9,<1", "pypdf>=5.0,<7"]
+--- проверка: что тесты импортируют и есть ли это в venv ---
+project.name = ai-dev-company
+project.version = 0.5.0
+project.dependencies = []
+optional-dependencies = {'dev': ['pytest>=8.0'], 'pdf': ['pypdf>=5.0,<7'], 'gui': ['fastapi>=0.115,<1', 'uvicorn>=0.30,<1', 'python-multipart>=0.0.9,<1', 'pypdf>=5.0,<7'], 'all': ['pytest>=8.0', 'fastapi>=0.115,<1', 'uvicorn>=0.30,<1', 'python-multipart>=0.0.9,<1', 'pypdf>=5.0,<7']}
+build-system = {'requires': ['setuptools>=68', 'wheel'], 'build-backend': 'setuptools.build_meta'}
+tool.pytest = {'ini_options': {'testpaths': ['tests'], 'pythonpath': ['src']}}
+third-party top-level imports: ['fastapi', 'pydantic', 'pypdf', 'pytest', 'reportlab', 'uvicorn']
+  fastapi: installed
+  pydantic: installed
+  pypdf: installed
+  pytest: installed
+  reportlab: installed
+  uvicorn: installed
+exit_code_pyproject: 0
+
+=== (ж) воспроизводимость: повтор прогона без PYTHONPATH (полагаемся на pythonpath=["src"] из pyproject) ===
+exit_code: 0
+.......................................................... [ 70%]
+.......................................................                  [100%]
+185 passed, 14 subtests passed in 20.15s
+
+=== (з) повтор из другого cwd (родительский каталог) ===
+exit_code: 4
+
+
+no tests ran in 0.00s
+
+=== (и) повтор с python -m unittest discover (stdlib runner) ===
+exit_code: 1
+  File "/usr/lib/python3.13/unittest/loader.py", line 308, in discover
+    raise ImportError('Start directory is not importable: %r' % start_dir)
+ImportError: Start directory is not importable: '/home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests'
+--- детали (з) ---
+--- детали (и) ---
+--- есть ли tests/__init__.py и conftest.py ---
+ls: невозможно получить доступ к 'tests/__init__.py': Нет такого файла или каталога
+ls: невозможно получить доступ к 'tests/conftest.py': Нет такого файла или каталога
+ls: невозможно получить доступ к 'conftest.py': Нет такого файла или каталога
+--- subTest источники ---
+2
+
+=== ПОВТОР (з): pytest из родительского каталога audit/startup-platform ===
+exit_code: 2
+
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_core.py ______________________
+import file mismatch:
+imported module 'test_core' has this __file__ attribute:
+  /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/original-materials/ai-dev-company-mvp-0.2/ai-dev-company/tests/test_core.py
+which is not the same as the test file we want to collect:
+  /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_core.py
+HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
+=========================== short test summary info ============================
+ERROR baias-platform/tests/test_core.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+
+=== ПОВТОР (и): stdlib unittest discover ===
+exit_code: 0
+.................................
+----------------------------------------------------------------------
+Ran 61 tests in 2.698s
+
+OK
+
+=== (к) tests/__init__.py, conftest.py ===
+ls: невозможно получить доступ к 'tests/__init__.py': Нет такого файла или каталога
+ls: невозможно получить доступ к 'tests/conftest.py': Нет такого файла или каталога
+ls: невозможно получить доступ к 'conftest.py': Нет такого файла или каталога
+subTest вхождений в tests/: 2
+tests/test_company_ceo_and_api.py:106:            with self.subTest(bad_id=bad_id):
+tests/test_company_ceo_and_api.py:119:            with self.subTest(bad_file=bad_file):
+
+=== (л) прогон по одному файлу (per-file) ===
+tests/test_ai_planner.py                   exit=0  22 passed in 0.49s
+tests/test_b2b.py                          exit=0  10 passed in 1.09s
+tests/test_backup_agents.py                exit=0  2 passed in 0.13s
+tests/test_baias_core.py                   exit=0  20 passed in 0.15s
+tests/test_budget_router.py                exit=0  16 passed in 1.50s
+tests/test_cli_exit_codes.py               exit=0  7 passed in 1.81s
+tests/test_company_ceo_and_api.py          exit=0  11 passed, 14 subtests passed in 3.71s
+tests/test_company_loop.py                 exit=0  3 passed in 1.23s
+tests/test_core.py                         exit=0  8 passed in 0.39s
+tests/test_departments_dev_it.py           exit=0  9 passed in 0.19s
+tests/test_departments_fin_acc.py          exit=0  7 passed in 0.13s
+tests/test_git_workspace_safety.py         exit=0  2 passed in 0.27s
+tests/test_gui.py                          exit=0  28 passed in 7.93s
+tests/test_orchestrator.py                 exit=0  8 passed in 1.32s
+tests/test_quality_and_privacy.py          exit=0  14 passed in 0.11s
+tests/test_recovery.py                     exit=0  4 passed in 0.96s
+tests/test_setup_proxy.py                  exit=0  13 passed in 0.63s
+tests/test_task_resolve.py                 exit=0  1 passed in 0.87s
+
+=== (м) гигиена и качество тестов ===
+--- тестовые файлы: строки/ассерты/mock ---
+FILE                                     LINES ASSERT   MOCK   SKIP
+tests/test_ai_planner.py                   221     33      0      0
+tests/test_b2b.py                          166     29      0      0
+tests/test_backup_agents.py                 31      6      0      0
+tests/test_baias_core.py                   569    100      0      0
+tests/test_budget_router.py                288     41     22      0
+tests/test_cli_exit_codes.py               160     25      6      1
+tests/test_company_ceo_and_api.py          543    127      0      0
+tests/test_company_loop.py                 212     29      0      0
+tests/test_core.py                          71      8      0      0
+tests/test_departments_dev_it.py           484    100      0      0
+tests/test_departments_fin_acc.py          227     42      0      0
+tests/test_git_workspace_safety.py          63      5      0      0
+tests/test_gui.py                          398     78     25      0
+tests/test_orchestrator.py                 277     45      0      0
+tests/test_quality_and_privacy.py          407     93      0      0
+tests/test_recovery.py                      94     17      0      0
+tests/test_setup_proxy.py                  362     58     36      1
+tests/test_task_resolve.py                  58      8      0      0
+--- total ---
+test files: 18
+lines: 4631
+asserts: 844
+mock/patch refs: 89
+skip/expectedFailure: 2
+tests touching real network (requests/urlopen/socket/http.client): 28
+--- env leakage check: чтение os.environ в тестах ---
+tests/test_cli_exit_codes.py:10:    env = os.environ.copy()
+tests/test_cli_exit_codes.py:114:    env = os.environ.copy()
+tests/test_cli_exit_codes.py:132:    env = os.environ.copy()
+tests/test_company_ceo_and_api.py:116:            ".env",
+tests/test_departments_dev_it.py:433:                "DB_PATH = os.environ.get('BOOKING_DB_PATH', ':memory:')\n\n"
+tests/test_departments_dev_it.py:471:            package.environment_access["starter_id"], "fastapi-sqlite-service"
+tests/test_departments_dev_it.py:473:        self.assertEqual(package.environment_access["network_mode"], "--network none")
+tests/test_gui.py:40:            os.environ.pop(key, None)
+tests/test_gui.py:175:    env = tmp_path / ".env"
+tests/test_gui.py:233:    saved = (tmp_path / ".env").read_text(encoding="utf-8")
+tests/test_gui.py:358:    assert client.get(f"/api/projects/{project_id}/files/../../.env").status_code == 404
+tests/test_gui.py:359:    assert client.get(f"/api/projects/{project_id}/files/.env").status_code == 404
+tests/test_recovery.py:85:    env = os.environ.copy()
+tests/test_setup_proxy.py:20:    env = tmp_path / ".env"
+tests/test_setup_proxy.py:332:    env_file = tmp_path / ".env"
+tests/test_task_resolve.py:26:    env = os.environ.copy()
+--- .env файлы в поставке ---
+ls: невозможно получить доступ к '.env': Нет такого файла или каталога
+ls: невозможно получить доступ к '.env.example': Нет такого файла или каталога
+
+=== (н) реальные сетевые вызовы в тестах vs моки ===
+tests/test_budget_router.py:61:    def fake_urlopen(req, timeout=60):
+tests/test_budget_router.py:64:    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+tests/test_budget_router.py:92:    monkeypatch.setattr("urllib.request.urlopen", no_network)
+tests/test_budget_router.py:103:    monkeypatch.setattr("urllib.request.urlopen", no_network)
+tests/test_budget_router.py:118:    monkeypatch.setattr("urllib.request.urlopen", lambda req, timeout=60: FakeResponse({"data": rows}))
+tests/test_budget_router.py:137:    monkeypatch.setattr("urllib.request.urlopen", lambda req, timeout=60: FakeResponse({"data": rows}))
+tests/test_budget_router.py:147:    def fake_urlopen(req, timeout=60):
+tests/test_budget_router.py:150:    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+tests/test_budget_router.py:165:    def fake_urlopen(req, timeout=60):
+tests/test_budget_router.py:169:    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+tests/test_budget_router.py:187:    def fake_urlopen(req, timeout=60):
+tests/test_budget_router.py:190:    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+tests/test_budget_router.py:213:    monkeypatch.setattr("urllib.request.urlopen", lambda req, timeout=60: FakeResponse(responses.pop(0)))
+tests/test_budget_router.py:228:    monkeypatch.setattr("urllib.request.urlopen", lambda req, timeout=60: FakeResponse(responses.pop(0)))
+tests/test_budget_router.py:263:    def fake_urlopen(req, timeout=60):
+tests/test_budget_router.py:278:    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+tests/test_gui.py:220:    def fake_urlopen(req, timeout=60):
+tests/test_gui.py:224:    monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
+tests/test_setup_proxy.py:58:            urllib.request.urlopen(req, timeout=3)
+tests/test_setup_proxy.py:62:        with urllib.request.urlopen(req, timeout=3) as response:
+tests/test_setup_proxy.py:83:            urllib.request.urlopen(req, timeout=3)
+tests/test_setup_proxy.py:117:        with urllib.request.urlopen(req, timeout=3) as response:
+tests/test_setup_proxy.py:157:            with urllib.request.urlopen(req, timeout=3) as response:
+tests/test_setup_proxy.py:221:    from http.client import HTTPConnection
+tests/test_setup_proxy.py:251:            with urllib.request.urlopen(req, timeout=4) as response:
+tests/test_setup_proxy.py:265:            urllib.request.urlopen(req, timeout=2)
+tests/test_setup_proxy.py:354:            urllib.request.urlopen(make_request(), timeout=3)
+tests/test_setup_proxy.py:360:            urllib.request.urlopen(make_request(), timeout=3)
+
+=== (о) skip/condition ===
+tests/test_cli_exit_codes.py:27:    assert "skipped" in api_check["detail"]
+tests/test_setup_proxy.py:330:    result = _setup_command(SimpleNamespace(skip_build=True))
+
+=== (п) прогон с блокировкой сети: доступен ли локальный HTTP-сервер тестам? ===
+source: tests/test_gui.py использует TestClient (in-process) — проверка:
+1:from __future__ import annotations
+3:import json
+4:import os
+5:import stat
+6:from pathlib import Path
+8:import pytest
+9:from fastapi.testclient import TestClient
+10:from reportlab.pdfgen import canvas
+12:from ai_dev_company.config import Settings
+13:from ai_dev_company.db import Database
+14:from ai_dev_company.webapp import MAX_UPLOAD_BYTES, create_app
+36:        with TestClient(app) as client:
+51:def _create_project(client: TestClient, name: str = "gui-test-project") -> str:
+159:    import time
+247:    from ai_dev_company.webapp import create_app as make_app
+260:    with TestClient(create_app(host="127.0.0.1")) as client:
+375:    with TestClient(create_app(host="127.0.0.1")) as first:
+381:    with TestClient(create_app(host="127.0.0.1")) as second:
+
+=== (р) тесты падают ли при пустом окружении (без DEEPSEEK_API_KEY/OPENROUTER_API_KEY) — контрольный повтор через env -i ===
+exit_code: 1
+
+=== (р) контрольный прогон в пустом окружении (env -i, без API-ключей и DEEPSEEK_*) ===
+command: timeout 600 env -i HOME=$HOME PATH=/usr/bin:/bin PYTHONPATH=src $PY -m pytest -q
+exit_code: 1
+--- исправленный прогон (р) (предыдущая строка exit_code: 1 — артефакт моего heredoc-скрипта: неверный путь "%T%/envi.txt", не тестов) ---
+command: timeout 600 env -i HOME=$HOME PATH=/usr/bin:/bin PYTHONPATH=src <venv>/bin/python -m pytest -q
+185 passed, 14 subtests passed in 21.17s
+exit_code: 0
+=== (п) tests/test_setup_proxy.py и test_gui.py поднимают ЛОКАЛЬНЫЙ сервер ===
+8:from http.server import ThreadingHTTPServer
+54:        url = f"http://127.0.0.1:{proxy._server.server_address[1]}/api/v1/chat/completions"
+79:        url = f"http://127.0.0.1:{proxy._server.server_address[1]}/api/v1/chat/completions"
+98:                                base_url="http://127.0.0.1:20128/v1", max_cost_usd=0.5,
+113:        url = f"http://127.0.0.1:{proxy._server.server_address[1]}/api/v1/chat/completions"
+123:                            base_url="http://127.0.0.1:20128/v1", max_cost_usd=0.5,
+147:        bridge = ThreadingHTTPServer(("127.0.0.1", 0), bridge_module.build_handler(str(proxy.socket_path)))
+150:        thread = threading.Thread(target=bridge.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True)
+153:            url = f"http://127.0.0.1:{bridge.server_address[1]}/api/v1/chat/completions"
+185:            self.container_base_url = "http://127.0.0.1:43127/api/v1"
+243:            url = f"http://127.0.0.1:{proxy._server.server_address[1]}/api/v1/chat/completions"
+257:        first_result["url"] = f"http://127.0.0.1:{proxy._server.server_address[1]}/api/v1/chat/completions"
+286:            self.container_base_url = "http://127.0.0.1:43331/api/v1"
+313:    assert config["provider"]["openrouter"]["options"]["baseURL"] == "http://127.0.0.1:43331/api/v1"
+348:        url = f"http://127.0.0.1:{proxy._server.server_address[1]}/api/v1/chat/completions"
+
+=== (с) повтор структурных проб прошлого аудита на НОВОЙ сборке ===
+--- probe_imports.py ---
+modules total=26 imported=26 failed=0
+imported: agents, ai_planner, approvals, backup, baias_core, budget, cli, company_ceo_and_api, config, db, departments_dev_it, departments_fin_acc, git_workspace, leads, omniroute_free, opencode, openrouter_proxy, orchestrator, planner, quality_and_privacy, recovery, router, security, service, specs, webapp
+--- probe_api_coverage.py ---
+
+== baias_core: public callables=52 referenced_by_tests=37 (71%)
+   unreferenced: GuidingQuestionsRegistry.list_departments, GuidingQuestionsRegistry.get_questions, DepartmentAcceptanceAct.validate, DepartmentAcceptanceAct.to_dict, BaiasDatabase.connection, BaiasDatabase.ensure_company, BaiasDatabase.set_active_departments, BaiasDatabase.save_request_card, BaiasDatabase.upsert_fact, BaiasDatabase.get_artifact, BaiasDatabase.save_decision, BaiasDatabase.get_decision, DepartmentGateway.submit_participant_report, DepartmentGateway.get_joint_task, SubscriptionCalculator.get_discount_percent
+
+== quality_and_privacy: public callables=22 referenced_by_tests=15 (68%)
+   unreferenced: PIIScrubber.scrub_with_result, QualityController.check_third_party_ready, QualityController.check_metrics_grounding, QualityController.pass_internal_qc, QualityController.accept_by_client, QualityController.get_task_state, BankStatementParser.verify_balance
+
+== departments_dev_it: public callables=17 referenced_by_tests=12 (71%)
+   unreferenced: SevenBlockAcceptanceReport.to_dict, DistrictMetrics.get_competitors_for_niche, CityDatabase.seed_samara_pilot, DeputyDirectorTracker.list_steps, ITDepartment.inspect_security_layer2
+
+== departments_fin_acc: public callables=13 referenced_by_tests=10 (77%)
+   unreferenced: MetricValue.to_dict, CashGapDetector.build_calendar_and_detect_gaps, DraftConsentGate.save_draft
+
+== company_ceo_and_api: public callables=37 referenced_by_tests=18 (49%)
+   unreferenced: ExecutionContext.to_dict, DisputeOption.to_dict, DisputeCard.to_dict, DepartmentMonthlyReport.to_dict, MonthlyExecutiveSummary.to_dict, CompanyInstanceManager.validate_company_id, CompanyInstanceManager.get_instance_dir, CompanyInstanceManager.get_workspace_dir, CompanyInstanceManager.resolve_workspace_file, CompanyInstanceManager.connect_db, CompanyInstanceManager.get_company, ClientKeyVault.mask_raw_key, CompanyTaskQueue.get_task, CompanyTaskQueue.update_task_status, CompanyCEO.check_cross_department_consistency, normalize_mode, normalize_departments, calculate_subscription_quote, create_baias_router
+
+== webapp: public callables=2 referenced_by_tests=1 (50%)
+   unreferenced: create_app
+
+== orchestrator: public callables=5 referenced_by_tests=3 (60%)
+   unreferenced: TaskOrchestrator.roster, TaskOrchestrator.parallel_review
+
+== cli: public callables=1 referenced_by_tests=1 (100%)
+   unreferenced: 
+--- матрица 'модуль -> сколько тестовых файлов упоминает' ---
+agents                       lines=54    test_files=5
+ai_planner                   lines=219   test_files=2
+approvals                    lines=18    test_files=5
+backup                       lines=53    test_files=4
+baias_core                   lines=1652  test_files=1
+budget                       lines=175   test_files=10
+cli                          lines=809   test_files=12
+company_ceo_and_api          lines=2302  test_files=1
+config                       lines=82    test_files=5
+db                           lines=117   test_files=15
+departments_dev_it           lines=1859  test_files=1
+departments_fin_acc          lines=913   test_files=1
+git_workspace                lines=181   test_files=1
+leads                        lines=402   test_files=1
+omniroute_free               lines=21    test_files=1
+opencode                     lines=195   test_files=6
+openrouter_proxy             lines=399   test_files=2
+orchestrator                 lines=535   test_files=4
+planner                      lines=28    test_files=3
+quality_and_privacy          lines=1316  test_files=1
+recovery                     lines=74    test_files=1
+router                       lines=322   test_files=9
+security                     lines=20    test_files=4
+service                      lines=128   test_files=14
+specs                        lines=39    test_files=1
+webapp                       lines=1198  test_files=1
+
+=== (т) зафиксированы ли тестами изменённые в этой сборке модули ===
+--- config ---
+   tests/test_budget_router.py
+   tests/test_cli_exit_codes.py
+   tests/test_departments_dev_it.py
+   tests/test_gui.py
+   tests/test_setup_proxy.py
+--- router ---
+   tests/test_ai_planner.py
+   tests/test_budget_router.py
+   tests/test_cli_exit_codes.py
+   tests/test_company_ceo_and_api.py
+   tests/test_company_loop.py
+   tests/test_gui.py
+   tests/test_orchestrator.py
+   tests/test_recovery.py
+   tests/test_setup_proxy.py
+--- openrouter_proxy ---
+   tests/test_budget_router.py
+   tests/test_setup_proxy.py
+--- webapp ---
+   tests/test_gui.py
+--- cli ---
+   tests/test_ai_planner.py
+   tests/test_baias_core.py
+   tests/test_budget_router.py
+   tests/test_cli_exit_codes.py
+   tests/test_company_ceo_and_api.py
+   tests/test_company_loop.py
+   tests/test_departments_fin_acc.py
+   tests/test_gui.py
+   tests/test_quality_and_privacy.py
+   tests/test_recovery.py
+   tests/test_setup_proxy.py
+   tests/test_task_resolve.py
+
+--- тесты настроек/провайдера (config.py) ---
+tests/test_budget_router.py:193:                              provider="omniroute", free_only=True)
+tests/test_budget_router.py:216:                              provider="omniroute", free_only=True)
+tests/test_cli_exit_codes.py:12:                "ADC_MODEL_ROUTES_JSON", "ADC_OPENCODE_MODEL", "ADC_ROUTER_PROVIDER", "ADC_FREE_ONLY"):
+tests/test_cli_exit_codes.py:116:                "ADC_MODEL_ROUTES_JSON", "ADC_OPENCODE_MODEL", "ADC_ROUTER_PROVIDER", "ADC_FREE_ONLY"):
+tests/test_cli_exit_codes.py:134:                "ADC_MODEL_ROUTES_JSON", "ADC_OPENCODE_MODEL", "ADC_ROUTER_PROVIDER", "ADC_FREE_ONLY"):
+tests/test_gui.py:22:    "ADC_ROUTER_PROVIDER", "ADC_FREE_ONLY",
+tests/test_recovery.py:87:                "ADC_MODEL_ROUTES_JSON", "ADC_OPENCODE_MODEL", "ADC_ROUTER_PROVIDER", "ADC_FREE_ONLY"):
+tests/test_setup_proxy.py:99:                                provider="omniroute", free_only=True)
+tests/test_setup_proxy.py:124:                            provider="omniroute", free_only=True)._learn_price()
+tests/test_task_resolve.py:28:                "ADC_MODEL_ROUTES_JSON", "ADC_OPENCODE_MODEL", "ADC_ROUTER_PROVIDER", "ADC_FREE_ONLY"):
+
+--- тесты router.py (304->322 строк) ---
+tests/test_ai_planner.py:46:    router = FakeRouter(json.dumps(valid_payload()))
+tests/test_ai_planner.py:148:    router = FakeRouter(spec)
+tests/test_ai_planner.py:162:    router = FakeRouter("# Not used\n" + "x" * 250)
+tests/test_ai_planner.py:169:    router = FakeRouter("Looks fine.")
+tests/test_ai_planner.py:175:    router = FakeRouter("# One heading\n\n" + "Long but unstructured content. " * 20)
+tests/test_ai_planner.py:210:    router = FakeRouter(generated_text)
+tests/test_budget_router.py:7:from ai_dev_company.router import OpenRouterClient, ModelRouterError
+tests/test_cli_exit_codes.py:55:    result = _doctor(settings, FakeRouter(), orchestrator, no_network=False)
+tests/test_cli_exit_codes.py:104:    result = _doctor(settings, FakeRouter(), orchestrator, no_network=False)
+tests/test_company_loop.py:72:    ai_plan = AICEOPlanner(FakeRouter(), max_tasks=6).plan(
+tests/test_company_loop.py:82:    orchestrator = TaskOrchestrator(db, workspace_root, settings, budget, executor, model_client=FakeRouter())
+tests/test_company_loop.py:130:    fake_router = BriefThenPlanRouter()
+tests/test_setup_proxy.py:329:    monkeypatch.setattr("ai_dev_company.cli._create_runtime", lambda *_: (None, None, None, FakeRouter(), None))
+
+--- есть ли ТеСТ на auto-выбор провайдера при одновременных ключах ---
+tests/test_cli_exit_codes.py:11:    for key in ("OPENROUTER_API_KEY", "ADC_OPENROUTER_ENABLED", "ADC_OPENCODE_ENABLED",
+tests/test_cli_exit_codes.py:115:    for key in ("OPENROUTER_API_KEY", "ADC_OPENROUTER_ENABLED", "ADC_OPENCODE_ENABLED",
+tests/test_cli_exit_codes.py:127:    assert "OPENROUTER_API_KEY" not in result.stdout + result.stderr
+tests/test_cli_exit_codes.py:133:    for key in ("OPENROUTER_API_KEY", "ADC_OPENROUTER_ENABLED", "ADC_OPENCODE_ENABLED",
+tests/test_gui.py:17:    "OPENROUTER_API_KEY", "ADC_OPENROUTER_ENABLED", "ADC_OPENROUTER_BASE_URL", "ADC_MODEL_ROUTES_JSON",
+tests/test_gui.py:178:    assert "OPENROUTER_API_KEY" not in env.read_text(encoding="utf-8")
+tests/test_gui.py:205:    monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter-secret")
+tests/test_gui.py:365:    assert "OPENROUTER_API_KEY" not in json.dumps(payload)
+tests/test_recovery.py:86:    for key in ("OPENROUTER_API_KEY", "ADC_OPENROUTER_ENABLED", "ADC_OPENCODE_ENABLED",
+tests/test_setup_proxy.py:21:    env.write_text("ADC_DAILY_BUDGET_USD=2\n# retain comment\nOPENROUTER_API_KEY=old\n", encoding="utf-8")
+tests/test_setup_proxy.py:22:    _write_env_settings(env, {"OPENROUTER_API_KEY": "sk-or-new-secret", "ADC_MODEL_ROUTES_JSON": "'{\"ceo\":[\"vendor/model\"]}'"})
+tests/test_setup_proxy.py:26:    assert "OPENROUTER_API_KEY=sk-or-new-secret" in text
+tests/test_setup_proxy.py:310:    assert "OPENROUTER_API_KEY" not in kwargs["env"]
+tests/test_task_resolve.py:27:    for key in ("OPENROUTER_API_KEY", "ADC_OPENROUTER_ENABLED", "ADC_OPENCODE_ENABLED",
+
+=== (у) прямое покрытие config.py / Settings.from_env ===
+--- tests, ссылающиеся на Settings( ---
+tests/test_setup_proxy.py:321:    settings = Settings(data_dir=tmp_path / "data", workspace_dir=tmp_path / "workspace")
+--- tests, ссылающиеся на from_env ---
+tests/test_gui.py:269:    settings = Settings.from_env()
+tests/test_gui.py:300:    settings = Settings.from_env()
+tests/test_gui.py:315:    settings = Settings.from_env()
+tests/test_gui.py:326:    settings = Settings.from_env()
+tests/test_gui.py:339:    settings = Settings.from_env()
+tests/test_gui.py:377:        settings = Settings.from_env()
+tests/test_gui.py:390:    settings = Settings.from_env()
+tests/test_setup_proxy.py:322:    monkeypatch.setattr("ai_dev_company.cli.Settings.from_env", lambda: settings)
+--- config.py: ключевые поля ---
+50:    router_provider: str = "openrouter"
+52:    model_routes_json: str = "{}"
+75:            openrouter_enabled=_bool("ADC_OPENROUTER_ENABLED", False),
+76:            openrouter_api_key=os.getenv("OPENROUTER_API_KEY", ""),
+77:            openrouter_base_url=os.getenv("ADC_OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/"),
+78:            router_provider=os.getenv("ADC_ROUTER_PROVIDER", "openrouter").strip().lower(),
+80:            model_routes_json=os.getenv("ADC_MODEL_ROUTES_JSON", "{}"),
+
+=== (ф) сравнение: что тесты config были в старой сборке и исчезли? ===
+../../baias-deepseek/BAIAS_v1.0_DeepSeek_Edition/tests/test_deepseek_provider.py:1:"""Tests for direct DeepSeek API provider mode (ADC_ROUTER_PROVIDER=deepseek)."""
+../../baias-deepseek/BAIAS_v1.0_DeepSeek_Edition/tests/test_deepseek_provider.py:14:from ai_dev_company.deepseek_direct import (
+../../baias-deepseek/BAIAS_v1.0_DeepSeek_Edition/tests/test_deepseek_provider.py:18:    default_deepseek_routes_json,
+../../baias-deepseek/BAIAS_v1.0_DeepSeek_Edition/tests/test_deepseek_provider.py:47:                if self.headers.get("Authorization") != "Bearer sk-deepseek-test-123456":
+../../baias-deepseek/BAIAS_v1.0_DeepSeek_Edition/tests/test_deepseek_provider.py:51:                    # Standard OpenAI-style response returned by api.deepseek.com/v1/models
+BAIAS_v1.0_DeepSeek_Edition
+
+=== (ф) что именно покрывал удалённый tests/test_deepseek_provider.py ===
+93:def test_deepseek_router_validates_models_and_completes_without_openrouter_fields(tmp_path: Path):
+135:def test_deepseek_task_proxy_learns_fallback_price_and_strips_usage_param():
+153:def test_settings_from_env_auto_configures_deepseek(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+(строк: 170)
+
+--- есть ли в новой сборке equivalent-проверка: неизвестный ADC_ROUTER_PROVIDER должен падать/игнорироваться? ---
+src/ai_dev_company/router.py:48:            raise ValueError("ADC_ROUTER_PROVIDER must be 'openrouter' or 'omniroute'")
+src/ai_dev_company/router.py:50:            raise ValueError("ADC_FREE_ONLY requires ADC_ROUTER_PROVIDER=omniroute")
+src/ai_dev_company/router.py:52:            raise ValueError("OmniRoute integration is restricted to ADC_FREE_ONLY=true")
+src/ai_dev_company/router.py:59:            raise ValueError("ADC_MODEL_ROUTES_JSON must be a JSON object") from exc
+src/ai_dev_company/router.py:61:            raise ValueError("ADC_MODEL_ROUTES_JSON must be a JSON object")
+src/ai_dev_company/router.py:67:                raise ValueError(f"Route for role {role!r} must be a model string or non-empty list of strings")
+src/ai_dev_company/cli.py:42:                              provider=settings.router_provider, free_only=settings.free_only)
+src/ai_dev_company/cli.py:48:        router_provider=settings.router_provider, free_only=settings.free_only,
+src/ai_dev_company/cli.py:300:            raise ValueError(f"Project not found: {project_id}")
+src/ai_dev_company/cli.py:303:            raise ValueError("This project already has tasks; refusing to overwrite task or approval history")
+src/ai_dev_company/cli.py:305:        raise ValueError("No specification attached; initialize the project with --spec first")
+src/ai_dev_company/cli.py:320:            raise ValueError(f"Project not found: {project_id}")
+src/ai_dev_company/cli.py:323:            raise ValueError("A plan already exists; refusing to replace its specification or task history")
+src/ai_dev_company/cli.py:325:        raise ValueError("No brief is attached to this project")
+src/ai_dev_company/webapp.py:233:            raise ValueError("Project GUI state was not found")
+src/ai_dev_company/webapp.py:241:        raise ValueError("Project not found")
+src/ai_dev_company/webapp.py:401:    router_provider: str | None = Field(default=None, max_length=32)
+src/ai_dev_company/webapp.py:538:        gateway_name = "OmniRoute" if settings.router_provider == "omniroute" else "OpenRouter"
+src/ai_dev_company/webapp.py:550:        connection["provider"] = settings.router_provider
+src/ai_dev_company/webapp.py:922:                raise ValueError("not a downloadable file")
+
+=== (х) есть ли тест на ValueError для невалидного ADC_ROUTER_PROVIDER / ADC_FREE_ONLY ===
+(0 строк => ветки ValueError в router.py:48-52 НЕ покрыты тестами)
+
+--- ad-hoc проверка fail-closed (не тест проекта, аудиторская) ---
+Settings.from_env().router_provider with ADC_ROUTER_PROVIDER=bogus -> 'bogus'
+raised: TypeError OpenRouterClient.__init__() missing 4 required keyword-only arguments: 'enabled', 'base_url', 'routes_json', and 'budget'
+exit: 0
+--- ad-hoc повтор с корректной сигнатурой ---
+raised: ValueError ADC_ROUTER_PROVIDER must be 'openrouter' or 'omniroute'
+exit: 0
+
+=== (ц) что документация говорит о тестах ===
+README.md:10:Это локальная бета-версия с автоматизированным контуром планирования/исполнения. Unit-тесты и mocked end-to-end тесты проходят, но фактическая сборка Docker executor, реальный запуск OpenCode и живые запросы к OpenRouter должны быть проверены на целевой машине — в среде подготовки отсутствовали Docker, OpenCode и рабочий API key. Поэтому проект ещё нельзя считать production-ready или полностью проверенным в реальной среде.
+README.md:23:- Есть SQLite, миграции начальной схемы, backup/restore с проверкой целостности, CLI, тесты, Dockerfile/Compose и инструкции Linux.
+README.md:40:pytest -q
+README.md:68:Ограничения, стек, тесты и порядок запуска:
+README.md:78:adc develop --name my-first-project --brief "Создай локальный HTTP API для заметок с SQLite, тестами и инструкцией запуска"
+README.md:107:# После проверки биллинга можно снять unknown-резерв только с явной аттестацией человека:
+README.md:147:- CLI/внутренние сервисы: `pytest -q` и `python scripts/smoke_cli.py`.
+README.md:148:- AI CEO → зависимости → executor → Git checkpoint, плюс параллельный worktree-run: `pytest -q tests/test_company_loop.py` использует fake router/executor и не создаёт видимость живого API-вызова.
+README.md:150:- Proxy-проверки: unit-тесты имитируют ответы OpenRouter и проверяют ограничение модели, auth-токен и Unix-socket bridge.
+docs/ARCHITECTURE.md:16:8. **Финализация**: результат/ошибки и usage/cost записываются в SQLite; успешные изменения checkpoint'ятся Git. Неизвестная стоимость не обозначается как точная и оставляет резерв в неопределённом состоянии. После failure downstream задачи остаются заблокированными зависимостями. Для `failed`/`merge_conflict` есть `adc task-resolve`, который лишь фиксирует ручную аттестацию оператора после проверки чистого основного checkout; он не запускает автоматические тесты.
+docs/BACKUP_RESTORE_RU.md:39:Флаг `--confirm` обязателен при восстановлении поверх уже существующей базы. Команда проверяет целостность резервной копии, наличие таблицы `projects` и целостность результата восстановления. После восстановления выполните `adc status <project_id>`, `adc report <project_id>` и `pytest -q`.
+docs/BACKUP_RESTORE_RU.md:43:Для бета-версии назначьте системный cron/systemd timer на тихое время, используйте уникальное имя резервной копии, ограничьте права каталога (`chmod 700 backups`) и настройте удаление старых копий согласно реальному сроку хранения. Периодически восстанавливайте копию в отдельную тестовую директорию. Автоматическое расписание и ротация в проекте пока не реализованы; не следует считать наличия CLI-команды готовой политикой DR.
+docs/GUI_AUDIT_RU.md:9:**Статус готовности:** локальная GUI-бета прошла модульные тесты и проверку реальным локальным HTTP-сервером. Полная внешняя интеграция с настоящими OpenRouter, OpenCode и Docker не подтверждена: в среде проверки нет доступной конфигурации/ключа и установленного Docker/OpenCode. Поэтому версию нельзя объявлять полностью готовой к производственной эксплуатации.
+docs/GUI_AUDIT_RU.md:29:| Создание проекта/загрузка | Реализовано и покрыто тестами | TXT/MD, текстовый PDF, повреждённый/псевдо-PDF, неподдерживаемый и слишком большой файл проверяются |
+docs/GUI_AUDIT_RU.md:32:| Утверждение плана/согласования | Реализовано и покрыто тестами | План проверяется, задачи создаются через сервис ADC, риск-гейты отдельные |
+docs/GUI_AUDIT_RU.md:35:| Безопасность настроек | Покрыта тестами | Ключ не возвращается API и хранится в `.env` с `0600`; реальный ключ не применялся |
+docs/GUI_AUDIT_RU.md:41:Тесты запускались отдельными группами, потому что сводный запуск нескольких групп периодически зависал во время обмена данными с дочерним CLI-процессом через `subprocess.run(..., capture_output=True)`. Это не было падением assertion, но означает, что единый полный `pytest` нельзя объявить успешно завершённым. Все перечисленные ниже группы завершились с нулевым кодом:
+docs/GUI_AUDIT_RU.md:43:- 51 passed — планировщик/LLM, B2B вспомогательный модуль, backup/agents, бюджет/router и CLI exit codes.
+docs/GUI_AUDIT_RU.md:44:- 13 passed — основной цикл компании, core, Git workspace safety.
+docs/GUI_AUDIT_RU.md:45:- 26 passed — GUI, загрузки, PDF, сохранение, настройки, авторизация, план, безопасность файлов.
+docs/GUI_AUDIT_RU.md:46:- 5 passed — оркестратор, повторные попытки, бюджетные записи и кооперативная остановка параллельного запуска.
+docs/GUI_AUDIT_RU.md:47:- 17 passed — recovery, proxy setup, task resolution.
+docs/GUI_AUDIT_RU.md:49:Всего **112 тестов прошли в завершившихся групповых запусках**. Это не эквивалентно подтверждённому успешному запуску всего набора одной командой. Запуск реального OpenRouter/OpenCode и Docker не входит в эти результаты.
+docs/GUI_AUDIT_RU.md:55:- `python scripts/smoke_gui.py` — PASS: запущен настоящий локальный Uvicorn-процесс; обслужены `/`, `/static/app.js`, `/api/health`, `/api/dashboard`; без ключа OpenRouter отображён как не настроенный, OpenCode — как недоступный; внешних API-вызовов не было.
+docs/GUI_AUDIT_RU.md:57:- Собранный ZIP проверен после распаковки; 112 тестов пересчитываются по завершившимся группам, а не по единому полному прогону.
+docs/GUI_AUDIT_RU.md:73:После создания финального ZIP он был распакован во временную чистую директорию: компиляция Python и проверка JavaScript прошли, `tests/test_gui.py` завершился с 26 passed, `tests/test_orchestrator.py` — с 5 passed, а `scripts/smoke_gui.py` повторно подтвердил работу локального HTTP-сервера и корректное отображение отсутствующих внешних настроек. Полный набор единым вызовом по-прежнему не объявляется успешно завершённым из-за нестабильного ожидания дочерних CLI-процессов в общей тестовой сессии.
+docs/GUI_RU.md:19:python scripts/smoke_gui.py
+docs/GUI_RU.md:68:- Live end-to-end run с настоящим OpenRouter/OpenCode/Docker требует настройки и не считается проверенным mock-тестами.
+docs/INSTALL_LINUX_RU.md:3:Инструкция для Debian/Ubuntu. Это локальная бета AI Dev Company; перед использованием новых внешних интеграций проверьте `adc doctor` и актуальный отчёт тестирования.
+docs/INSTALL_LINUX_RU.md:29:pytest -q
+docs/INSTALL_LINUX_RU.md:30:python scripts/smoke_cli.py
+docs/INSTALL_LINUX_RU.md:71:python scripts/smoke_gui.py
+docs/INSTALL_LINUX_RU.md:104:adc develop --name example-app --brief "Создай локальный API для заметок с SQLite, тестами и README"
+docs/INSTALL_LINUX_RU.md:145:Эта команда **не тестирует код вместо человека** — она записывает явную human attestation с именем оператора и причиной. Не вызывайте её, пока не проверили изменения и критерии приёмки.
+docs/INSTALL_LINUX_RU.md:174:## 8. Docker Compose для ручного CLI/тестов
+docs/INSTALL_LINUX_RU.md:176:Compose — необязательная возможность запустить CLI вручную или проверить тесты в контейнере. Он не используется как автономный scheduler/worker и не предоставляет доступ к Docker socket внутри `adc` контейнера (так и задумано). Рекомендуемый контур coding execution — оркестратор на хосте вызывает одноразовый Docker executor.
+docs/INSTALL_LINUX_RU.md:200:pytest -q
+docs/INSTALL_LINUX_RU.md:201:python scripts/smoke_cli.py
+docs/INSTALL_LINUX_RU.md:219:После ручной проверки плана запусти допустимые задачи командой `adc run-ready adc-first-live-smoke --yes --max-tasks 8 --reserve-usd 0.50 --max-retries 1`. Это будет реальный живой тест только на машине, где OpenRouter, Docker и OpenCode действительно подключены; локальные unit-тесты с заглушками его не заменяют.
+docs/SECURITY.md:16:- `adc task-resolve` требует автора/причину и чистый основной checkout и пишет событие `task_human_resolved`; это запись ручной аттестации, а не автоматическая проверка содержимого.
+
+--- docker-compose tests service ---
+27:  tests:
+28-    build:
+29-      context: .
+30-      args:
+31-        APP_UID: ${HOST_UID:-10001}
+32-        APP_GID: ${HOST_GID:-10001}
+33-    user: "${HOST_UID:-10001}:${HOST_GID:-10001}"
+34-    entrypoint: ["pytest"]
+35-    command: ["-q", "-p", "no:cacheprovider"]
+36-    environment:
+37-      ADC_DATA_DIR: /tmp/adc-test-data
+38-      ADC_WORKSPACE_DIR: /tmp/adc-test-workspace
+39-      ADC_OPENCODE_ENABLED: "${ADC_OPENCODE_ENABLED:-false}"
+
+--- Dockerfile ---
+     1	FROM python:3.12-slim
+     2	ARG APP_UID=10001
+     3	ARG APP_GID=10001
+     4	ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+     5	WORKDIR /app
+     6	COPY pyproject.toml README.md ./
+     7	COPY src ./src
+     8	COPY tests ./tests
+     9	COPY docs ./docs
+    10	COPY examples ./examples
+    11	RUN pip install --no-cache-dir ".[all]" \
+    12	    && groupadd --gid "${APP_GID}" appuser \
+    13	    && useradd --create-home --uid "${APP_UID}" --gid appuser appuser \
+    14	    && mkdir -p /data /workspace /tmp \
+    15	    && chown -R "${APP_UID}:${APP_GID}" /data /workspace /home/appuser
+    16	USER appuser
+    17	ENV ADC_DATA_DIR=/data ADC_WORKSPACE_DIR=/workspace
+    18	VOLUME ["/data", "/workspace"]
+    19	ENTRYPOINT ["adc"]
+=== (ч) CLI на ГОЛОМ системном python3 (без venv; заявлено dependencies=[]) ===
+command: env -u DEEPSEEK_API_KEY PYTHONPATH=src timeout 60 python3 -m ai_dev_company.cli --help
+exit_code: 0
+usage: adc [-h]
+           {gui,init,plan,plan-ai,spec-generate,extract-spec,status,approvals,approve,agents,run-task,parallel-review,models,leads-import,leads-list,leads-export,lead-status,lead-draft,drafts,draft-approve,reply-classify,report,audit,budget,budget-reservations,budget-reconcile,recover,backup,restore,setup,doctor,executor-build,develop,run-ready,task-resolve} ...
+
+... total lines: 57
+python3 version: Python 3.13.5
+
+command: env -u DEEPSEEK_API_KEY PYTHONPATH=src timeout 60 python3 -m ai_dev_company.cli doctor --no-network
+{
+  "ready": false,
+  "checks": [
+    {
+      "check": "python_version",
+      "ok": true,
+      "detail": "3.13.5 (requires >=3.11)"
+    },
+    {
+      "check": "workspace_writable",
+      "ok": true,
+      "detail": "/home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/workspace"
+    },
+    {
+      "check": "openrouter_enabled",
+      "ok": false,
+      "detail": "ADC_OPENROUTER_ENABLED"
+    },
+    {
+      "check": "openrouter_key_present",
+exit_code: 1
+
+=== doctor на venv-окружении ===
+exit_code: 1
+{
+  "ready": false,
+  "checks": [
+    {
+      "check": "python_version",
+      "ok": true,
+      "detail": "3.13.5 (requires >=3.11)"
+    },
+    {
+      "check": "workspace_writable",
+      "ok": true,
+      "detail": "/home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/workspace"
+    },
+    {
+      "check": "openrouter_enabled",
+      "ok": false,
+      "detail": "ADC_OPENROUTER_ENABLED"
+    },
+    {
+      "check": "openrouter_key_present",
+
+=== (з2) диагностика: pytest запущен на КОПИИ без __pycache__, но из родительского каталога ===
+seed: копия _raw/startup-tmp/clean/baias-platform (чистая, без .pyc)
+command: env -u DEEPSEEK_API_KEY .venv/bin/python -m pytest -q baias-platform   (cwd=_raw/startup-tmp/clean)
+exit_code: 2
+
+==================================== ERRORS ====================================
+_____________________ ERROR collecting tests/test_core.py ______________________
+import file mismatch:
+imported module 'test_core' has this __file__ attribute:
+  /home/bazil/Документы/deepseek-harness/BAIAS/audit/_raw/startup-tmp/clean/baias-platform/original-materials/ai-dev-company-mvp-0.2/ai-dev-company/tests/test_core.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 2.33s
+
+--- гипотеза: pytest собирает original-materials/.../tests/test_core.py (вложенная копия MVP) ---
+test_core.py в поставке: 1 шт.
+startup-platform/baias-platform/original-materials/ai-dev-company-mvp-0.2/ai-dev-company/tests/test_core.py
+
+--- pytest из родителя с --ignore вложенной копии ---
+exit_code: 0
+.......................................................                  [100%]
+185 passed, 14 subtests passed in 16.97s
+
+=== (ш) исходная формулировка проверки «без PYTHONPATH» была выполнена из НЕВЕРНОГО cwd ===
+(fix: шаг (ж) выше запускал pytest из baias-platform/ без PYTHONPATH — ожидаем 185 passed)
+--- контроль: запуск с cwd=baias-platform и БЕЗ PYTHONPATH, дважды ---
+185 passed, 14 subtests passed in 17.73s
+185 passed, 14 subtests passed in 16.52s
+
+=== (щ) скрытая ловушка: вложенная копия MVP содержит src/ai_dev_company/ ===
+--- pytest с rootdir=baias-platform: какой пакет импортируют тесты? ---
+    ^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'ai_dev_company'
+--- риск: packages.find where=['src'] при сборке видит только src/ пакета, вложенный не попадает (setupatools scan src) ---
+
+=== (щ2) исправленная проверка разрешения пакета ===
+PYTHONPATH=src -> /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/src/ai_dev_company/__init__.py
+--- без pythonpath в sys.path: пакет НЕ находится (ожидаемо, dependencies=[] и запуск требует PYTHONPATH=src) ---
+ModuleNotFoundError: No module named 'ai_dev_company'
+--- pytest из корня поставки разрешает src через pyproject pythonpath=['src'] -> доказано прогонами (ш) ---

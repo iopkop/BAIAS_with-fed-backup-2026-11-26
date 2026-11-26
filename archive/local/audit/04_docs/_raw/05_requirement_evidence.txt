@@ -1,0 +1,146 @@
+# doc claim -> file:line in code (evidence for matrix)
+
+## APP-01 modes
+24:    "A": {
+25-        "code": "A",
+26-        "slug": "startup_from_scratch",
+27-        "title": "Создание стартапа с нуля",
+## APP-02 RequestCard
+137:class RequestCard:
+138-    """Immutable client request card storing exact client phrasing (APP-02)."""
+139-
+140-    request_id: str
+157:    def update_verbatim(
+158-        self,
+159-        new_verbatim_text: str,
+## APP-03 switch_mode keeps facts
+22:597-                existing_depts = json.loads(row["connected_departments_json"])
+23:598-                for d in BAIAS_MODES[target_mode]["default_departments"]:
+24:599-                    if d not in existing_depts:
+25:600-                        existing_depts.append(d)
+## CORE-05 QualityController.detect_contradictions
+390:    def detect_contradictions(
+493:    def evaluate_serious_result(
+## CORE-06 CHECK verified_by_user
+673:                verified_by_user INTEGER NOT NULL CHECK (verified_by_user = 1),
+626:    def upsert_facts(
+627-        self,
+628-        company_id: str,
+629-        facts: dict[str, Any],
+630-        source: str = "user_confirmed",
+631-        period: str | None = None,
+632-    ) -> dict[str, Any]:
+633-        clean_id = self.validate_company_id(company_id)
+634-        now = _utc_now_iso()
+635-        with self.connect_db(clean_id, must_exist=True) as conn:
+636-            for k, v in facts.items():
+## CORE-07 acceptance act mandatory
+437:    def validate_answers(
+499:    MANDATORY_FIELDS: Tuple[str, ...] = (
+510:    def validate(self) -> None:
+## OQ-3 GuidingQuestionsRegistry
+415:class GuidingQuestionsRegistry:
+416-    """Registry and answer validator for guiding questions across 4 departments (OQ-3)."""
+417-
+418-    def __init__(
+419-        self,
+420-        registry: Optional[Dict[str, Tuple[GuidingQuestion, ...]]] = None,
+421-    ) -> None:
+422-        self._registry: Dict[str, Tuple[GuidingQuestion, ...]] = dict(
+423-            registry or GUIDING_QUESTIONS_REGISTRY
+424-        )
+425-
+426-    def list_departments(self) -> List[str]:
+427-        return list(self._registry.keys())
+## MON-01/02 v core (RUB)
+1472:DEPARTMENT_PRICES_RUB: Dict[str, int] = {
+1473-    "development": 3900,
+1474-    "it": 4900,
+1475-    "finance": 3900,
+1476-    "accounting": 4900,
+1477-}
+1478-
+--
+1506:    PRICES_RUB: Dict[str, int] = dict(DEPARTMENT_PRICES_RUB)
+1507-    MIN_SERVER_RUB: int = MIN_SERVER_RENTAL_RUB
+1508-
+1509-    @classmethod
+## MON-01/02 in API (USD)
+90:DEPARTMENT_MONTHLY_PRICES_USD: dict[str, float] = {
+91-    "finance": 80.0,
+92-    "accounting": 70.0,
+93-    "development": 110.0,
+94-    "it": 90.0,
+95-}
+96-
+--
+## Q-01..03
+321:    def __init__(self, max_returns_before_escalation: int = 3) -> None:
+322:        self.max_returns_before_escalation = max_returns_before_escalation
+493:    def evaluate_serious_result(
+565:    def register_task(self, task_id: str, internal_qc_passed: bool = True) -> TaskAcceptanceState:
+582:    def accept_by_client(self, task_id: str) -> TaskAcceptanceState:
+596:    def register_client_return(self, task_id: str, comment: str) -> TaskAcceptanceState:
+611:        if state.return_count >= self.max_returns_before_escalation:
+## IT-05 passport
+651:class ITProjectPassport:
+660:    REQUIRED_FIELDS: ClassVar[Tuple[str, ...]] = (
+724:    def validate_before_start(self) -> bool:
+1358:class ProjectPassport:
+1504:    def create_project_passport(
+## FIN-01..04
+126:    def explain_metric(self, metric_id: str) -> Dict[str, Any]:
+177:    def categorize(cls, purpose: str, direction: str) -> str:
+207:    def build_calendar_and_detect_gaps(
+262:    def assert_compliant_finance_text(cls, text: str) -> None:
+270:    def build_financial_model(
+461:    def recalculate_what_if(
+## ACC-01..05
+17:     налогом 1%, AUSN_8, PATENT, OSNO) и обязательный список unchecked_items.
+439:            "limitations_and_unchecked": [
+573:    unchecked_items: Tuple[str, ...]
+597:    unchecked_items: Tuple[str, ...]
+601:class DraftConsentGate:
+641:    def record_client_consent(
+667:    def export_draft(self, draft_id: str, client_id: str) -> Dict[str, Any]:
+711:    def reconcile(
+794:        unchecked: List[str] = []
+796:            unchecked.append("Непредставленные первичные закрывающие документы по операциям выписки")
+## DEV-01..06
+226:    def ingest_district_findings(
+306:    def query_district(
+501:class CriterionImpact:
+596:class DeputyDirectorTracker:
+835:    def select_startup_niches(
+1056:    def build_audit_and_growth_report(
+## IT-01..06
+1285:class StarterCatalog:
+1419:class ITDeliveryPackage:
+1611:    def inspect_security_layer2(
+1699:    def execute_and_deliver(
+1822:                "layer3_package_complete": True,
+1853:            delivered_files=sorted(code_files.keys()),
+## DEL-01
+297:    def get_instance_dir(self, company_id: str, must_exist: bool = False) -> Path:
+438:    def create_company(
+2169:    def create_company_endpoint(req: CreateCompanyRequest) -> dict[str, Any]:
+## DATA-01/02
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/quality_and_privacy.py:962:    def parse_1c(self, content: str, strict_balance: bool = False) -> BankStatementResult:
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/quality_and_privacy.py:1106:    def parse_csv(
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/departments_fin_acc.py:126:    def explain_metric(self, metric_id: str) -> Dict[str, Any]:
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/departments_fin_acc.py:336:                source_ref=rev_ref,
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/departments_fin_acc.py:346:                source_ref=opex_ref,
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/departments_fin_acc.py:356:                source_ref=payroll_ref,
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/departments_fin_acc.py:366:                source_ref=rent_ref,
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/departments_fin_acc.py:376:                source_ref=tax_ref,
+## LOR-01/02
+43:class DraftConsentRequiredError(PermissionError):
+648:            raise DraftConsentRequiredError(
+673:            raise DraftConsentRequiredError(
+695:    ASSISTANT_DISCLAIMER = (
+705:    def assert_no_accounting_service_claim(text: str) -> None:
+825:        self.assert_no_accounting_service_claim(self.ASSISTANT_DISCLAIMER)
+## QUE-01
+1148:    def enqueue_task(
+1225:    def list_tasks(
+1249:    def update_task_status(

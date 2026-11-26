@@ -1,0 +1,16 @@
+===== CONTROL RUN 1 (prior build BAIAS_v1.0_DeepSeek_Edition) =====
+$ env -u DEEPSEEK_API_KEY -u OPENROUTER_API_KEY $PY -m pytest -q -p no:cacheprovider
+........................................................................ [ 38%]
+.......................................................... [ 69%]
+..........................................................               [100%]
+188 passed, 14 subtests passed in 17.74s
+[exit 0] [elapsed_ms=19327]
+
+===== CONTROL RUN 2 (prior build BAIAS_v1.0_DeepSeek_Edition) =====
+$ env -u DEEPSEEK_API_KEY -u OPENROUTER_API_KEY $PY -m pytest -q -p no:cacheprovider
+........................................................................ [ 38%]
+.......................................................... [ 69%]
+..........................................................               [100%]
+188 passed, 14 subtests passed in 18.47s
+[exit 0] [elapsed_ms=20705]
+

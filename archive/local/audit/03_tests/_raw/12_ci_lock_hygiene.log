@@ -1,0 +1,13 @@
+===== CI / lock / packaging hygiene =====
+--- Version_1_OpenRouter_Edition
+  (count: 0)
+--- Version_2_DeepSeek_Direct_Edition
+  (count: 0)
+
+===== docker-compose test stage? =====
+Version_2_DeepSeek_Direct_Edition/Dockerfile:8:COPY tests ./tests
+Version_2_DeepSeek_Direct_Edition/docker-compose.yml:27:  tests:
+Version_2_DeepSeek_Direct_Edition/docker-compose.yml:34:    entrypoint: ["pytest"]
+Version_2_DeepSeek_Direct_Edition/docker-compose.yml:37:      ADC_DATA_DIR: /tmp/adc-test-data
+Version_2_DeepSeek_Direct_Edition/docker-compose.yml:38:      ADC_WORKSPACE_DIR: /tmp/adc-test-workspace
+Version_2_DeepSeek_Direct_Edition/docker-compose.yml:48:    profiles: ["test"]

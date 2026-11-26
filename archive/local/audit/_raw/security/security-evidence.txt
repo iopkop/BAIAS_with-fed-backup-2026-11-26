@@ -1,0 +1,74 @@
+### 1. Состав архива (dot-файлы, кэш, секреты)
+92
+0
+0
+### 2. Сканер «секретоподобных» строк (masked)
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/docs/ARCHITECTURE.md:13:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/docs/INSTALL_LINUX_RU.md:125:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/docs/SECURITY.md:7:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/docs/STATUS_REPORT_RU.md:35:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/src/ai_dev_company/orchestrator.py:67:sk-<MASKED>
+      2 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/src/ai_dev_company/web/app.css:1:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/src/ai_dev_company/web/app.css:4:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/src/ai_dev_company/webapp.py:103:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/src/ai_dev_company/web/index.html:121:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_baias_core.py:418:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_baias_core.py:453:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_company_ceo_and_api.py:132:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_company_ceo_and_api.py:171:sk-or-v1-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_company_ceo_and_api.py:203:sk-or-v1-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_company_ceo_and_api.py:205:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_company_ceo_and_api.py:237:sk-or-v1-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_company_ceo_and_api.py:431:sk-or-v1-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_company_ceo_and_api.py:73:sk-or-v1-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_departments_dev_it.py:380:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_orchestrator.py:43:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_orchestrator.py:96:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_quality_and_privacy.py:241:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_setup_proxy.py:22:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_setup_proxy.py:26:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_setup_proxy.py:285:sk-<MASKED>
+      1 /home/bazil/Документы/deepseek-harness/BAIAS/audit/startup-platform/baias-platform/tests/test_setup_proxy.py:312:sk-<MASKED>
+### 3. Опасные примитивы исполнения
+0 (вне детекторов)
+### 4. _safe_error — покрытие редакции
+redacted=True: 'OPENROUTER_API_KEY=[REDACTED]'
+redacted=False: 'DEEPSEEK_API_KEY=sk-0123456789abcdef0123'
+redacted=False: 'sk-proj-AbCdEf1234567890xyz'
+redacted=False: 'gsk_AbCdEf1234567890xyz123'
+redacted=False: 'AIzaSyAbCdEf1234567890xyz12345'
+redacted=True: 'Authorization: Bearer [REDACTED]'
+### 5. /api/baias/* без пароля (loopback)
+GET /api/baias/modes: 200
+POST /api/baias/companies: 201
+POST keys: 201
+### 6. Cross-origin POST -> 500 (UnboundLocalError)
+origin=None                     -> 422
+origin='http://127.0.0.1'       -> 500
+origin='http://evil.example'    -> 500
+### 7. ClientKeyVault: дефолтный мастер-ключ расшифровывает клиентский ключ
+plaintext column present: False
+decrypt with compiled-in default: True
+### 8. Роутер: провайдер/base_url/key
+'deepseek' -> ValueError ADC_ROUTER_PROVIDER must be 'openrouter' or 'omniroute'
+'openai' -> ValueError ADC_ROUTER_PROVIDER must be 'openrouter' or 'omniroute'
+'' -> ValueError ADC_ROUTER_PROVIDER must be 'openrouter' or 'omniroute'
+base_url http://evil.example/v1 accepted: http://evil.example/v1
+base_url ftp://x/v1 accepted: ftp://x/v1
+cyrillic key accepted: 16 cyrillic chars
+
+### 9. Секретные значения в докстрингах/попутных строках (только длина и префикс)
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'src/ai_dev_company/webapp.py'
+src/ai_dev_company/web/index.html:121 len=13 prefix='sk-table' context_tail='task-list" class="ta'
+src/ai_dev_company/orchestrator.py:67 len=11 prefix='sk-speci' context_tail='d has no approved ta'
+src/ai_dev_company/web/app.css:1 len=11 prefix='sk-criti' context_tail='p.risk-high,.chip.ri'
+src/ai_dev_company/web/app.css:1 len=13 prefix='sk-table' context_tail='{margin-top:12px}.ta'
+src/ai_dev_company/web/app.css:4 len=13 prefix='sk-table' context_tail='x;font-size:10px}.ta'
+docs/ARCHITECTURE.md:13 len=11 prefix='sk-speci' context_tail='джет, workspace и ta'
+docs/SECURITY.md:7 len=11 prefix='sk-speci' context_tail='имостей, статуса, ta'
+docs/INSTALL_LINUX_RU.md:125 len=11 prefix='sk-speci' context_tail='ребуют отдельного ta'
+docs/STATUS_REPORT_RU.md:35 len=11 prefix='sk-speci' context_tail='ерждают отказ без ta'
+итого ложных совпадений: 9 | настоящих ключей: 0
+webapp.py:103 len=10 prefix='sk-or-v1-' context_tail='re.sub(r"', (класс-паттерн редактора, не ключ)

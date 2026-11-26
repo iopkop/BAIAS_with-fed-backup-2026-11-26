@@ -1,0 +1,53 @@
+== SECURITY EVIDENCE (auto-collected 2026-11-05T22:13:26+04:00) ==
+-- .env/.env.example masked --
+  salt=.env sha256_16=bf40ae3e5aa4e055
+    line 6 DEEPSEEK_API_KEY=<REDACTED len=53 sha8=a5a5f44e cyrillic=19>
+    line 7 OPENROUTER_API_KEY=<REDACTED len=0 sha8=e3b0c442 cyrillic=0>
+  salt=.env.example sha256_16=bf40ae3e5aa4e055
+    line 6 DEEPSEEK_API_KEY=<REDACTED len=53 sha8=a5a5f44e cyrillic=19>
+    line 7 OPENROUTER_API_KEY=<REDACTED len=0 sha8=e3b0c442 cyrillic=0>
+-- DEEPSEEK_API_KEY classification (value never printed) --
+  decoded_len 34 | ascii 15 | cyrillic 19
+  starts_with_ascii_sk- True | begins with marker ВСТАВЬТЕ: True
+  => PLACEHOLDER, not a real credential
+-- packaged .env vs .env.example byte-identical? --
+  IDENTICAL
+-- archive members carrying .env --
+  BAIAS_v1.0_DeepSeek_Edition.zip:
+    BAIAS_v1.0_DeepSeek_Edition/.env
+    BAIAS_v1.0_DeepSeek_Edition/.env.example
+  BAIAS_v1.0_OpenRouter_Edition.zip:
+    BAIAS_v1.0_OpenRouter_Edition/.env
+    BAIAS_v1.0_OpenRouter_Edition/.env.example
+-- runtime: Settings.from_env() with packaged .env --
+  router_provider deepseek | openrouter_enabled True | key_len 34 | has_cyrillic True
+  test_deepseek_live.py placeholder guard trips: True
+  config.py _load_dotenv only validates KEY charset (cyrillic value passes silently)
+-- process-execution inventory (src+scripts, excluding detectors) --
+  src/ai_dev_company/orchestrator.py:207:            diff = subprocess.run(["git", "-C", str(workspace), "show", "--format=", "--no-ext-diff", "HEAD"],
+  src/ai_dev_company/opencode.py:54:            check = subprocess.run([docker, "image", "inspect", self.image], stdin=subprocess.DEVNULL, close_fds=True, capture_output=True,
+  src/ai_dev_company/opencode.py:114:                completed = subprocess.run(argv, cwd=safe_workspace, env=child_env, stdin=subprocess.DEVNULL, close_fds=True, capture_output=True, text=True,
+  src/ai_dev_company/opencode.py:187:                completed = subprocess.run(argv, cwd=workspace, env=child_env, stdin=subprocess.DEVNULL, close_fds=True, capture_output=True, text=True,
+  src/ai_dev_company/opencode.py:191:                subprocess.run([docker, "rm", "-f", task_container], stdin=subprocess.DEVNULL, close_fds=True, capture_output=True, text=True, timeout=10, check=False)
+  src/ai_dev_company/git_workspace.py:49:        return subprocess.run([git, *args], cwd=workspace, stdin=subprocess.DEVNULL, close_fds=True, capture_output=True, text=True,
+  src/ai_dev_company/cli.py:88:    result = subprocess.run([docker, "build", "--file", str(dockerfile), "--tag",
+  src/ai_dev_company/cli.py:714:        check = subprocess.run([git, "-C", str(workspace), "status", "--porcelain", "--untracked-files=all"],
+  scripts/smoke_gui.py:30:        proc = subprocess.Popen(
+  scripts/opencode_proxy_bridge.py:119:        result = subprocess.run(["opencode", *sys.argv[1:]], check=False, shell=False)
+  scripts/smoke_cli.py:33:        result = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True, timeout=30)
+-- eval/exec usage in shipping code --
+  (none above = no dynamic code execution)
+-- SQL built with f-strings (audit of parameterisation) --
+  src/ai_dev_company/orchestrator.py:53:                rows = conn.execute(f"SELECT id,status FROM tasks WHERE project_id=? AND id IN ({placeholders})",
+  src/ai_dev_company/orchestrator.py:329:                        rows = conn.execute(f"SELECT id,status FROM tasks WHERE project_id=? AND id IN ({marks})",
+  src/ai_dev_company/db.py:89:                    conn.execute(f"ALTER TABLE tasks ADD COLUMN {name} {definition}")
+  src/ai_dev_company/webapp.py:232:        cur = conn.execute(f"UPDATE gui_project_state SET {assignments} WHERE project_id=?", params)
+-- files referenced by code/docs but absent from archive --
+  Dockerfile.executor    MISSING
+  .gitignore             present
+  AGENTS.md              MISSING
+-- GET /key usage (absent for deepseek branch => tests expecting it must fail) --
+  src/ai_dev_company/router.py:140:        payload = self._request("GET", "/key")
+-- pytest: router/gui/setup subset --
+  .........................................................                [100%]
+  57 passed in 9.63s

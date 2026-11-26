@@ -1,0 +1,5 @@
+===== smoke_gui.py =====
+$ env -u DEEPSEEK_API_KEY -u OPENROUTER_API_KEY $PY scripts/smoke_gui.py
+PASS: live local GUI started and served /, /static/app.js, /api/health, /api/dashboard
+PASS: unconfigured OpenRouter/OpenCode are reported truthfully; no external API was called
+[smoke_gui exit=0] [elapsed_ms=1905]

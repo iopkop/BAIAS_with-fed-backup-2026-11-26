@@ -1,0 +1,4 @@
+== BAIAS_v1.0_DeepSeek_Edition.zip
+unzip -t: OK
+44af61a56326278e83bebb3d64349b7602259040ff9b0fe81bb5bcb4475add6c  BAIAS_v1.0_DeepSeek_Edition.zip
+-rw-rw-r-- 1 bazil bazil 355524 ноя  5 21:58 BAIAS_v1.0_DeepSeek_Edition.zip

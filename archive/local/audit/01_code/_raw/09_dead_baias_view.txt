@@ -1,0 +1,7 @@
+## loadBaiasView references
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/web/app.js:80:  if (view === 'baias') loadBaiasView();
+## baias- ids count
+33
+## 'baias' substring in app.js
+76:  const titles = { dashboard: 'Главная панель', baias: 'Платформа BAIAS (4 отдела и CEO)', projects: 'Проекты IT (ADC)', create: 'Создать проект', settings: 'Настройки', 'project-detail': 'Рабочее пространство проекта' };
+80:  if (view === 'baias') loadBaiasView();

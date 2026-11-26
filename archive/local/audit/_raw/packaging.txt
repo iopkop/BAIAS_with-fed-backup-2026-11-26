@@ -1,0 +1,104 @@
+== pyproject.toml
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-dev-company"
+version = "0.5.0"
+description = "Safety-first AI development orchestrator"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+pdf = ["pypdf>=5.0,<7"]
+gui = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.9,<1", "pypdf>=5.0,<7"]
+all = ["pytest>=8.0", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.9,<1", "pypdf>=5.0,<7"]
+
+[project.scripts]
+adc = "ai_dev_company.cli:main"
+adc-gui = "ai_dev_company.webapp:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ai_dev_company = ["web/*.html", "web/*.css", "web/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+== Dockerfile
+FROM python:3.12-slim
+ARG APP_UID=10001
+ARG APP_GID=10001
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+COPY pyproject.toml README.md ./
+COPY src ./src
+COPY tests ./tests
+COPY docs ./docs
+COPY examples ./examples
+RUN pip install --no-cache-dir ".[all]" \
+    && groupadd --gid "${APP_GID}" appuser \
+    && useradd --create-home --uid "${APP_UID}" --gid appuser appuser \
+    && mkdir -p /data /workspace /tmp \
+    && chown -R "${APP_UID}:${APP_GID}" /data /workspace /home/appuser
+USER appuser
+ENV ADC_DATA_DIR=/data ADC_WORKSPACE_DIR=/workspace
+VOLUME ["/data", "/workspace"]
+ENTRYPOINT ["adc"]
+== docker-compose.yml
+services:
+  adc:
+    build:
+      context: .
+      args:
+        APP_UID: ${HOST_UID:-10001}
+        APP_GID: ${HOST_GID:-10001}
+    user: "${HOST_UID:-10001}:${HOST_GID:-10001}"
+    env_file: [.env]
+    environment:
+      ADC_DATA_DIR: /data
+      ADC_WORKSPACE_DIR: /workspace
+      ADC_OPENCODE_ENABLED: "${ADC_OPENCODE_ENABLED:-false}"
+      ADC_OPENROUTER_ENABLED: "${ADC_OPENROUTER_ENABLED:-false}"
+    volumes:
+      - adc_data:/data
+      - ./workspace:/workspace
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid,nodev
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    profiles: ["manual"]
+
+  tests:
+    build:
+      context: .
+      args:
+        APP_UID: ${HOST_UID:-10001}
+        APP_GID: ${HOST_GID:-10001}
+    user: "${HOST_UID:-10001}:${HOST_GID:-10001}"
+    entrypoint: ["pytest"]
+    command: ["-q", "-p", "no:cacheprovider"]
+    environment:
+      ADC_DATA_DIR: /tmp/adc-test-data
+      ADC_WORKSPACE_DIR: /tmp/adc-test-workspace
+      ADC_OPENCODE_ENABLED: "${ADC_OPENCODE_ENABLED:-false}"
+      ADC_OPENROUTER_ENABLED: "${ADC_OPENROUTER_ENABLED:-false}"
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,noexec,nosuid,nodev
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    profiles: ["test"]
+
+volumes:
+  adc_data:

@@ -1,0 +1,17 @@
+===== NEW CODE vs TESTS: does any test call list_companies() or hit GET /api/baias/companies ? =====
+$ grep -rn "list_companies\|/api/baias/companies\"\|privacy-scrub" tests/
+
+$ grep -rn "api/baias/companies" tests/ (exact list route, no id)
+tests/test_company_ceo_and_api.py:405:            "/api/baias/companies",
+tests/test_company_ceo_and_api.py:420:            "/api/baias/companies",
+tests/test_company_ceo_and_api.py:426:            "/api/baias/companies",
+
+--- root cause:
+263:        self.instances_dir = (self.root_dir / "instances").resolve()
+264:        self.instances_dir.mkdir(parents=True, exist_ok=True)
+284:        candidate = (self.instances_dir / company_id).resolve()
+286:            candidate.relative_to(self.instances_dir)
+291:        if candidate.parent != self.instances_dir:
+299:        instance_dir = (self.instances_dir / clean_id).resolve()
+518:        if not self.instances_root.exists():
+520:        for child in sorted(self.instances_root.iterdir()):

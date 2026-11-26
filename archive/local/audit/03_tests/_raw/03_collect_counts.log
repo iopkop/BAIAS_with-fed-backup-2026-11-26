@@ -1,0 +1,29 @@
+===== collect-only (per file) =====
+$ env -u ... $PY -m pytest -q --collect-only -p no:cacheprovider
+tests/test_task_resolve.py::test_task_resolve_requires_clean_main_workspace_and_human_reason
+
+188 tests collected in 1.39s
+
+===== per-file counts =====
+     28 tests/test_gui.py
+     22 tests/test_ai_planner.py
+     20 tests/test_baias_core.py
+     16 tests/test_budget_router.py
+     14 tests/test_quality_and_privacy.py
+     13 tests/test_setup_proxy.py
+     11 tests/test_company_ceo_and_api.py
+     10 tests/test_b2b.py
+      9 tests/test_departments_dev_it.py
+      8 tests/test_orchestrator.py
+      8 tests/test_core.py
+      7 tests/test_departments_fin_acc.py
+      7 tests/test_cli_exit_codes.py
+      4 tests/test_recovery.py
+      3 tests/test_deepseek_provider.py
+      3 tests/test_company_loop.py
+      2 tests/test_git_workspace_safety.py
+      2 tests/test_backup_agents.py
+      1 tests/test_task_resolve.py
+
+===== node-id totals
+188

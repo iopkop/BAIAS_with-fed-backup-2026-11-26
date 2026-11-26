@@ -1,0 +1,62 @@
+A2.3 — ClientKeyVault: разбор криптографии (без запуска кода, без сети)
+
+== Ссылки ==
+775:    PBKDF2_ITERATIONS = 100_000
+785:            or os.environ.get("BAIAS_PLATFORM_MASTER_KEY")
+786:            or "baias-default-platform-master-secret-v1.3-high-entropy"
+811:        derived = hashlib.pbkdf2_hmac(
+815:            self.PBKDF2_ITERATIONS,
+827:            keystream_block = hmac.new(
+838:        salt = secrets.token_bytes(16)
+839:        nonce = secrets.token_bytes(16)
+846:        auth_tag = hmac.new(mac_key, mac_payload, hashlib.sha256).hexdigest()
+864:        expected_tag = hmac.new(mac_key, mac_payload, hashlib.sha256).hexdigest()
+865:        if not hmac.compare_digest(expected_tag, auth_tag_hex):
+
+== Кто задаёт platform_secret при старте GUI/API ==
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/company_ceo_and_api.py:2108:def create_baias_router(
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/webapp.py:476:    app.include_router(create_baias_router(_baias_settings.data_dir / "baias"))
+
+== Есть ли BAIAS_PLATFORM_MASTER_KEY в .env / .env.example / docker-compose ==
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_1_OpenRouter_Edition/src/ai_dev_company/company_ceo_and_api.py:785:            or os.environ.get("BAIAS_PLATFORM_MASTER_KEY")
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/ObsidianVault-BAIAS/Projects/BAIAS/ADC отдел/ADC-current/Files/src/ai_dev_company/company_ceo_and_api.py:785:            or os.environ.get("BAIAS_PLATFORM_MASTER_KEY")
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/company_ceo_and_api.py:785:            or os.environ.get("BAIAS_PLATFORM_MASTER_KEY")
+
+== Тесты: используют ли явный platform_secret (то есть НЕ проверяют fallback) ==
+62:        vault = ClientKeyVault(self.manager, platform_secret="test-master-secret")
+129:        vault = ClientKeyVault(self.manager)
+162:        self.vault = ClientKeyVault(
+253:        self.vault = ClientKeyVault(self.manager)
+
+== Способ имплементации шифрования (ручной HMAC-CTR-подобный keystream) ==
+    @staticmethod
+    def _xor_keystream(enc_key: bytes, nonce: bytes, data: bytes) -> bytes:
+        out = bytearray(len(data))
+        offset = 0
+        counter = 0
+        while offset < len(data):
+            counter_bytes = counter.to_bytes(8, byteorder="big")
+            keystream_block = hmac.new(
+                enc_key, nonce + counter_bytes, hashlib.sha256
+            ).digest()
+            block_len = min(len(keystream_block), len(data) - offset)
+            for i in range(block_len):
+                out[offset + i] = data[offset + i] ^ keystream_block[i]
+            offset += block_len
+            counter += 1
+        return bytes(out)
+
+
+== Правила детекции секретов в логах (GENERIC_API_KEY_PATTERNS) ==
+100:GENERIC_API_KEY_PATTERNS: tuple[re.Pattern[str], ...] = (
+101-    re.compile(r"\bsk-[a-zA-Z0-9_-]{8,}\b"),
+102-    re.compile(r"\bor-[a-zA-Z0-9_-]{8,}\b"),
+103-    re.compile(r"\bai-[a-zA-Z0-9_-]{8,}\b"),
+104-    re.compile(r"\bgsk_[a-zA-Z0-9_-]{8,}\b"),
+105-    re.compile(r"\bxai-[a-zA-Z0-9_-]{8,}\b"),
+106-)
+107-
+108-
+--
+1058:        for pattern in GENERIC_API_KEY_PATTERNS:
+1059-            sanitized = pattern.sub(

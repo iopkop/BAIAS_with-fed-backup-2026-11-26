@@ -1,0 +1,20 @@
+===== FALSE-GREEN #1: loadBaiasView called but never defined =====
+$ grep -rn loadBaiasView src/ tests/
+src/ai_dev_company/web/app.js:80:  if (view === 'baias') loadBaiasView();
+
+--- all function definitions in app.js:
+api applyBudgetBars approvalMarkup budgetCell createProject decideApproval empty esc eventMarkup fileMarkup fmtBytes fmtDate fmtMoney label loadDashboard loadModels loadProjectDetail loadProjects loadSettings metric nav notify openProject pill planTaskMarkup projectAction projectMarkup renderProjectDetail runMarkup saveSettings setBusy setSidebarStatus statusCard switchDetailTab taskTableMarkup testConnection 
+
+--- of those, which are "load*" (the nav() dispatch targets):
+loadDashboard loadModels loadProjectDetail loadProjects loadSettings 
+
+--- every load*() CALLED in nav():
+loadBaiasView() loadDashboard() loadProjects() loadSettings() 
+
+--- baias-* element ids in index.html:
+id="baias-calc-quote" id="baias-company-select" id="baias-company-summary" id="baias-create-company" id="baias-create-task" id="baias-cycle-dev-req" id="baias-cycle-limit" id="baias-cycle-output" id="baias-cycle-period" id="baias-cycle-rev" id="baias-exec-badge" id="baias-key-input" id="baias-key-provider" id="baias-key-status" id="baias-new-id" id="baias-new-mode" id="baias-new-name" id="baias-new-tax" id="baias-pii-input" id="baias-pii-output" id="baias-quote-byok" id="baias-quote-months" id="baias-quote-promo" id="baias-quote-result" id="baias-refresh-companies" id="baias-run-cycle" id="baias-run-pii" id="baias-save-key" id="baias-switch-mode" id="baias-task-depts" id="baias-tasks-list" id="baias-task-text" id="baias-task-title" 
+(count: 33 )
+
+--- view-baias container declared?
+src/ai_dev_company/web/index.html:21:        <button class="nav-item" data-nav="baias"><span class="nav-icon">◈</span>Платформа BAIAS (4 отдела)</button>
+src/ai_dev_company/web/index.html:57:            <section class="view" id="view-baias">

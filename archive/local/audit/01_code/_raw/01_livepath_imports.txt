@@ -1,0 +1,26 @@
+## Imports of BAIAS scaffolding modules (V2)
+
+
+## Tests importing them:
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_baias_core.py:3:from __future__ import annotations
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_baias_core.py:5:import unittest
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_baias_core.py:7:from ai_dev_company.baias_core import (
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_departments_dev_it.py:3:from __future__ import annotations
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_departments_dev_it.py:5:from datetime import date
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_departments_dev_it.py:6:import unittest
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_departments_dev_it.py:8:from ai_dev_company.departments_dev_it import (
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_departments_dev_it.py:337:                "import os\n"
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_departments_dev_it.py:379:                "import subprocess\n"
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_departments_dev_it.py:429:                "import logging\n"
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_departments_dev_it.py:430:                "import os\n"
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_departments_dev_it.py:431:                "import sqlite3\n\n"
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_departments_fin_acc.py:3:from __future__ import annotations
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_departments_fin_acc.py:5:import unittest
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_departments_fin_acc.py:7:from ai_dev_company.departments_fin_acc import (
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_quality_and_privacy.py:3:import unittest
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_quality_and_privacy.py:5:from ai_dev_company.quality_and_privacy import (
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_quality_and_privacy.py:236:import os
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_quality_and_privacy.py:237:import subprocess
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_quality_and_privacy.py:238:from fastapi import FastAPI
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_quality_and_privacy.py:261:import os
+source_full/BAIAS_FULL_ALL_IN_ONE_2026-11-05/Version_2_DeepSeek_Direct_Edition/src/ai_dev_company/../../tests/test_quality_and_privacy.py:262:from fastapi import FastAPI, Depends
